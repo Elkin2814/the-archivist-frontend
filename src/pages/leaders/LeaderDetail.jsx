@@ -1,32 +1,33 @@
 import { useState } from 'react'
 import { Link, Outlet, useParams } from 'react-router'
-import { BookOpen, ChevronDown, LayoutDashboard, Layers, Swords } from 'lucide-react'
+import { BookOpen, LayoutDashboard, Layers, Swords } from 'lucide-react'
 import { useReferenceData } from '../../api/ReferenceDataContext.jsx'
 import { useI18n } from '../../i18n/I18nContext.jsx'
 import LeaderAvatar, { LeaderPortrait } from '../../components/LeaderAvatar.jsx'
 import NeonTabs from '../../components/NeonTabs.jsx'
 import { Empty } from '../../components/ui.jsx'
-import LeaderPicker from './LeaderPicker.jsx'
-import { useLeaderLink } from './leaderLink.js'
+import { FACTION_FILTERS, useLeaderLink } from './leaderLink.js'
 
 /**
  * Página del líder, de arriba abajo:
  * 1. Pestañas Overview / Matchups / Builds / Strategy (a todo el ancho).
- * 2. Encabezado del líder con su retrato y el selector encogido ("fantasma").
- * 3. Selector completo, solo si se pide "Cambiar líder".
- * 4. Tablero de la pestaña.
+ * 2. Encabezado del líder con su retrato y, en el mismo bloque, el selector: filtro por facción y los 16 líderes
+ *    en pequeño (el elegido siempre se ve, aunque el filtro lo excluya).
+ * 3. Tablero de la pestaña.
  */
 export default function LeaderDetail() {
   const { t } = useI18n()
   const { leaderKey } = useParams()
   const { leaders, leaderByKey, leadersLoading } = useReferenceData()
   const linkFor = useLeaderLink()
-  const [pickerOpen, setPickerOpen] = useState(false)
+  const [filter, setFilter] = useState('ALL')
   const leader = leaderByKey(leaderKey?.toUpperCase())
 
   if (!leader) {
     return leadersLoading ? null : <Empty center title={t('leaders.notFound')} />
   }
+
+  const visible = leaders.filter((l) => filter === 'ALL' || l.faction === filter || l.key === leader.key)
 
   const base = `/leaders/${leaderKey}`
   const tabs = [
@@ -55,8 +56,15 @@ export default function LeaderDetail() {
           </div>
 
           <div className="leader-strip">
+            <div className="chips" role="group" aria-label={t('leaders.faction')}>
+              {FACTION_FILTERS.map((f) => (
+                <button key={f} type="button" className="chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
+                  {t(`faction.${f}`)}
+                </button>
+              ))}
+            </div>
             <div className="leader-strip__ghosts" role="list" aria-label={t('leaders.pickerTitle')}>
-              {leaders.map((l) => (
+              {visible.map((l) => (
                 <Link
                   key={l.key}
                   to={linkFor(l)}
@@ -69,25 +77,10 @@ export default function LeaderDetail() {
                 </Link>
               ))}
             </div>
-            <button
-              type="button"
-              className="btn leader-strip__more"
-              aria-expanded={pickerOpen}
-              onClick={() => setPickerOpen((open) => !open)}
-            >
-              {t(pickerOpen ? 'leaders.hidePicker' : 'leaders.change')}
-              <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" />
-            </button>
           </div>
         </div>
         <LeaderPortrait leader={leader} />
       </section>
-
-      <div className={`reveal ${pickerOpen ? 'reveal--open' : ''}`} inert={!pickerOpen}>
-        <div>
-          <LeaderPicker onPick={() => setPickerOpen(false)} />
-        </div>
-      </div>
 
       <Outlet context={{ leader }} />
     </>

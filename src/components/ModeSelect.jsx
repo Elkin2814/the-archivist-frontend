@@ -3,17 +3,19 @@ import { Check, ChevronDown } from 'lucide-react'
 
 /**
  * Selector desplegable de modo de juego: caja rectangular translúcida (estilo menú de Halo).
- * `options`: [{ id, name, hint?, dim? }]. `value` es el id elegido o null para "todos".
+ * `options`: [{ id, name, hint?, dim?, leading? }] (`leading`: ícono o avatar antes del nombre). `value` es el id elegido o null
+ * para "todos"; con `allLabel` nulo no hay opción "todos" (la primera opción queda elegida si `value` no coincide).
+ * `field`: dentro de un formulario, ocupa todo el ancho de su celda.
  */
-export default function ModeSelect({ label, allLabel, options, value, onChange, disabled = false }) {
+export default function ModeSelect({ label, allLabel, options, value, onChange, disabled = false, field = false }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)
   const triggerRef = useRef(null)
   const itemRefs = useRef([])
   const listId = useId()
 
-  const items = [{ id: null, name: allLabel }, ...options]
-  const selected = items.find((item) => item.id === value) ?? items[0]
+  const items = allLabel == null ? options : [{ id: null, name: allLabel }, ...options]
+  const selected = items.find((item) => item.id === value) ?? items[0] ?? { id: null, name: '' }
 
   // Cierra al hacer clic fuera.
   useEffect(() => {
@@ -59,7 +61,7 @@ export default function ModeSelect({ label, allLabel, options, value, onChange, 
   }
 
   return (
-    <div className="select" ref={rootRef}>
+    <div className={`select${field ? ' select--field' : ''}`} ref={rootRef}>
       <button
         ref={triggerRef}
         type="button"
@@ -78,7 +80,10 @@ export default function ModeSelect({ label, allLabel, options, value, onChange, 
       >
         <span className="select__text">
           <span className="select__label">{label}</span>
-          <span className="select__value">{selected.name}</span>
+          <span className="select__value">
+            {selected.leading && <span className="select__lead">{selected.leading}</span>}
+            <span>{selected.name}</span>
+          </span>
         </span>
         <ChevronDown size={18} strokeWidth={1.75} className="select__chevron" aria-hidden="true" />
       </button>
@@ -105,7 +110,10 @@ export default function ModeSelect({ label, allLabel, options, value, onChange, 
                   }
                 }}
               >
-                <span className="select__option-name">{item.name}</span>
+                <span className="select__option-name">
+                  {item.leading}
+                  <span>{item.name}</span>
+                </span>
                 <span className="select__option-hint">
                   {item.hint}
                   {active && <Check size={15} strokeWidth={2} aria-hidden="true" />}

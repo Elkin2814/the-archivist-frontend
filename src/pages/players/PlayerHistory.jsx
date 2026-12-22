@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { useOutletContext } from 'react-router'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { Link, useOutletContext } from 'react-router'
+import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react'
 import { api } from '../../api/client.js'
 import { useApi } from '../../api/useApi.js'
 import { useReferenceData } from '../../api/ReferenceDataContext.jsx'
 import { useI18n } from '../../i18n/I18nContext.jsx'
 import LeaderAvatar from '../../components/LeaderAvatar.jsx'
-import { ApiErrorAlert, Card, Empty, Skeleton } from '../../components/ui.jsx'
+import { ApiErrorAlert, Card, Empty, MoreLabel, Skeleton } from '../../components/ui.jsx'
 import { formatCsr, formatDate, formatDuration, resultLetter } from './format.js'
 
 const PAGE_SIZE = 20
@@ -33,8 +33,13 @@ export default function PlayerHistory() {
       eyebrow={data ? t('history.total', { n: data.pagination.totalElements }) : t('history.eyebrow')}
       title={t('history.title')}
       action={
-        pagination && pagination.totalPages > 1 && (
-          <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <Link className="chip" to={`/integrity?gt=${encodeURIComponent(gamertag)}`}
+            title={t('players.profile.fairPlayHint', { gamertag })}>
+            <ShieldCheck size={14} aria-hidden="true" />{t('players.profile.fairPlay')}
+          </Link>
+          {pagination && pagination.totalPages > 1 && (
+            <>
             <button type="button" className="btn" style={{ width: 40, padding: 0 }} aria-label={t('history.prev')}
               disabled={page === 0 || history.loading} onClick={() => setPage((p) => p - 1)}>
               <ChevronLeft size={18} strokeWidth={1.5} aria-hidden="true" />
@@ -46,8 +51,9 @@ export default function PlayerHistory() {
               disabled={page + 1 >= pagination.totalPages || history.loading} onClick={() => setPage((p) => p + 1)}>
               <ChevronRight size={18} strokeWidth={1.5} aria-hidden="true" />
             </button>
-          </div>
-        )
+            </>
+          )}
+        </div>
       }
     >
       {!data ? (
@@ -58,7 +64,7 @@ export default function PlayerHistory() {
         <Empty center title={t('history.emptyTitle')}>{t('history.emptyBody')}</Empty>
       ) : (
         <div className="table-wrap" style={{ opacity: history.loading ? 0.5 : 1, transition: 'opacity .2s' }}>
-          <table className="table">
+          <table className="table table--cards">
             <thead>
               <tr>
                 <th>{t('history.col.result')}</th>
@@ -69,6 +75,7 @@ export default function PlayerHistory() {
                 <th>{t('history.col.duration')}</th>
                 <th>{t('history.col.csr')}</th>
                 <th>{t('history.col.date')}</th>
+                <th className="cell-sticky"><span className="sr-only">{t('history.col.detail')}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -78,12 +85,23 @@ export default function PlayerHistory() {
                 const csr = formatCsr(m.csrAfter, csrName)
                 return (
                   <tr key={m.matchId}>
-                    <td><span className={`result result--${letter}`} title={t(`result.${letter}`)}>{letter}</span></td>
-                    <td>
+                    <td className="hrow__res"><span className={`result result--${letter}`} title={t(`result.${letter}`)}>{letter}</span></td>
+                    <td className="hrow__leader">
                       <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                         <LeaderAvatar leader={leader ?? { alias: `#${m.leaderId}` }} size={30} />
                         <span className="row__name">{leader?.alias ?? t('history.unknownLeader', { id: m.leaderId })}</span>
                       </span>
+                    </td>
+                    {/* Solo en móvil: los datos de la partida bajan a una segunda línea en vez de salirse de la pantalla. */}
+                    <td className="hrow__meta muted">
+                      {[
+                        mapName(m.map) ?? t('history.unknownMap'),
+                        t(`mode.${m.gameMode}`),
+                        t(`matchType.${m.matchType}`),
+                        formatDuration(m.durationSeconds),
+                        csr,
+                        formatDate(m.date, lang),
+                      ].filter(Boolean).join(' · ')}
                     </td>
                     <td className="muted">{mapName(m.map) ?? t('history.unknownMap')}</td>
                     <td>{t(`mode.${m.gameMode}`)}</td>
@@ -91,6 +109,22 @@ export default function PlayerHistory() {
                     <td className="muted">{formatDuration(m.durationSeconds)}</td>
                     <td>{csr ?? <span className="faint">—</span>}</td>
                     <td className="muted">{formatDate(m.date, lang)}</td>
+                    <td className="cell-sticky hrow__act">
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14 }}>
+                        <Link
+                          to={`/players/${encodeURIComponent(gamertag)}/matches/${m.matchId}`}
+                          aria-label={t('history.detailLabel', { map: mapName(m.map) ?? t('history.unknownMap') })}
+                        >
+                          <MoreLabel><span className="more__text">{t('history.detail')}</span></MoreLabel>
+                        </Link>
+                        <Link
+                          to={`/integrity?gt=${encodeURIComponent(gamertag)}&m=${m.matchId}`}
+                          className="muted" title={t('history.fairPlayRow')} aria-label={t('history.fairPlayRow')}
+                        >
+                          <ShieldCheck size={16} strokeWidth={1.6} aria-hidden="true" />
+                        </Link>
+                      </span>
+                    </td>
                   </tr>
                 )
               })}

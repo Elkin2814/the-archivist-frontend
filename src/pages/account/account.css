@@ -1,0 +1,166 @@
+/* ============================================================
+   Cuentas: formularios de acceso, planes y ajustes. Prefijo acc-.
+   ============================================================ */
+
+.acc-shell { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0 40px; }
+.acc-auth { width: min(100%, 440px); gap: 20px; padding: 28px 28px 26px; }
+.acc-auth__head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.acc-auth__head h2 { font-size: 28px; font-weight: 600; }
+.acc-auth__head p { margin: 0; }
+.acc-auth__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border: 1px solid rgba(181, 242, 61, 0.4);
+  border-radius: 12px;
+  background: var(--lime-soft);
+  color: var(--lime);
+}
+.acc-auth__foot { font-size: 14px; color: var(--muted); }
+.acc-auth__foot a, .acc-link { color: var(--lime); }
+.acc-auth__foot a:hover, .acc-link:hover { text-decoration: underline; }
+.acc-link { align-self: center; font-size: 14px; }
+
+.acc-form { display: flex; flex-direction: column; gap: 14px; }
+.acc-form .field input,
+.acc-form .field select {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.acc-form .field input:focus { border-color: var(--lime); box-shadow: 0 0 0 4px var(--lime-soft); }
+.acc-form .field input[aria-invalid='true'] { border-color: var(--loss); }
+.acc-form .btn { align-self: stretch; height: 44px; }
+.acc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.acc-row .btn { align-self: auto; }
+.acc-hint { font-size: 12.5px; color: var(--faint); }
+
+.acc-password { position: relative; display: flex; }
+.acc-password input { flex: 1; min-width: 0; padding-right: 44px !important; }
+.acc-password button {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+.acc-password button:hover { color: var(--lime); }
+
+.acc-strength { display: flex; align-items: center; gap: 10px; margin-top: -6px; font-size: 12.5px; color: var(--muted); }
+.acc-strength__bar { flex: 1; height: 4px; overflow: hidden; border-radius: 999px; background: var(--line); }
+.acc-strength__bar span { display: block; height: 100%; border-radius: 999px; transition: width 0.2s; }
+.acc-strength--0 .acc-strength__bar span { width: 25%; background: var(--loss); }
+.acc-strength--1 .acc-strength__bar span { width: 62%; background: #e2c15b; }
+.acc-strength--2 .acc-strength__bar span { width: 100%; background: var(--lime); }
+
+.acc-check { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.acc-check input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--lime); }
+
+.acc-msg {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.acc-msg--error { border-color: rgba(255, 122, 107, 0.45); background: rgba(255, 122, 107, 0.08); color: #ffb3a9; }
+.acc-msg--ok { border-color: rgba(181, 242, 61, 0.4); background: var(--lime-soft); color: var(--lime); }
+.acc-msg--info { border-color: rgba(95, 212, 204, 0.4); background: rgba(95, 212, 204, 0.08); color: var(--unsc); }
+.acc-msg--warn { border-color: rgba(226, 193, 91, 0.45); background: rgba(226, 193, 91, 0.08); color: #e9cf7f; }
+.acc-inline { padding: 0; border: 0; background: none; color: inherit; font-weight: 600; text-decoration: underline; }
+
+.acc-perks { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+.acc-perks li { display: flex; align-items: center; gap: 10px; }
+.acc-perks svg { color: var(--lime); }
+
+/* ---------- Planes ---------- */
+.acc-premium { display: flex; flex-direction: column; gap: 18px; }
+.acc-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; }
+.acc-plan { align-items: flex-start; gap: 10px; padding: 24px 22px; }
+.acc-plan .btn { align-self: stretch; margin-top: auto; }
+.acc-plan .chip { margin-bottom: 8px; }
+.acc-plan--best { border-color: rgba(181, 242, 61, 0.45); box-shadow: 0 0 0 1px rgba(181, 242, 61, 0.15), 0 18px 40px rgba(0, 0, 0, 0.35); }
+.acc-plan__price { font: 600 38px/1 var(--font-head); letter-spacing: 0.02em; }
+.acc-plan__tag {
+  position: absolute; top: -11px; right: 18px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #0b0f0a;
+  font: 600 11px var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.acc-fine { margin: 0; padding-left: 18px; font-size: 13px; color: var(--faint); display: flex; flex-direction: column; gap: 4px; }
+
+/* ---------- Mi cuenta ---------- */
+.acc-page { display: flex; flex-direction: column; gap: 18px; }
+.acc-header { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 18px; }
+.acc-header__avatar { width: 60px; height: 60px; font-size: 20px; border-color: var(--lime); }
+.acc-header__who { display: flex; flex: 1 1 240px; flex-direction: column; gap: 3px; min-width: 0; }
+.acc-header__who h2 { overflow: hidden; font-size: 26px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.acc-header__who .faint { font-size: 13px; }
+.acc-sessions { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.acc-sessions li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.acc-sessions li:last-child { border-bottom: 0; }
+.acc-sessions .row__name { font-size: 15px; }
+.acc-danger { border-color: rgba(255, 122, 107, 0.25); }
+.acc-danger::before { background: var(--loss); }
+.acc-btn-danger { border-color: rgba(255, 122, 107, 0.6); color: var(--loss); }
+.acc-btn-danger:hover { border-color: var(--loss); color: #ffb3a9; background: rgba(255, 122, 107, 0.08); }
+
+/* ---------- Entrada en el menú lateral ---------- */
+.acc-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.acc-nav:hover, .acc-nav[aria-current='page'] { border-color: rgba(181, 242, 61, 0.45); color: var(--text); background: var(--lime-soft); }
+.acc-nav__avatar {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px; height: 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font: 600 12px var(--font-head);
+  color: var(--text);
+}
+.acc-nav__avatar--premium { border-color: var(--lime); color: var(--lime); box-shadow: 0 0 10px var(--lime-glow); }
+.acc-nav__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.acc-nav__text strong { overflow: hidden; font: 500 14px var(--font-head); letter-spacing: 0.04em; text-overflow: ellipsis; white-space: nowrap; }
+.acc-nav__text span { font-size: 11.5px; color: var(--faint); }
+.sidebar--collapsed .acc-nav { justify-content: center; padding: 6px; border-color: transparent; }
+.sidebar--collapsed .acc-nav__text { display: none; }
+
+@media (max-width: 640px) {
+  .acc-auth { padding: 22px 18px; }
+  .acc-header__who h2 { font-size: 22px; }
+}
+.acc-page .card > .btn { align-self: flex-start; }
+
+/* En móvil el menú es una barra: la cuenta y el idioma van en una fila compacta junto a la marca. */
+@media (max-width: 900px) {
+  .sidebar__footer { flex-direction: row; align-items: center; gap: 8px; }
+  .acc-nav { min-height: 40px; padding: 4px; border-color: transparent; }
+  .acc-nav__text { display: none; }
+}

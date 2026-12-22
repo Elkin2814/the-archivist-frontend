@@ -31,6 +31,7 @@ export function ReferenceDataProvider({ children }) {
       leaderByKey: (key) => byKey.get(key),
       maps: maps.data ?? [],
       mapName: (id) => mapsById.get(id)?.name,
+      mapImage: (id) => mapsById.get(id)?.imageUrl,
       playlists: playlists.data ?? [],
       playlistName: (id) => playlistsById.get(id)?.name,
       csrDesignations: csr.data ?? [],

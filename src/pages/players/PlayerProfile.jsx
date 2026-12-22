@@ -1,10 +1,11 @@
-import { useMemo } from 'react'
-import { Outlet, useParams, useSearchParams } from 'react-router'
-import { History, LayoutDashboard, Medal, RefreshCw } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, Outlet, useParams, useSearchParams } from 'react-router'
+import { BadgeCheck, History, LayoutDashboard, Medal, RefreshCw, ShieldCheck, UserRoundPlus } from 'lucide-react'
 import { api } from '../../api/client.js'
 import { useApi } from '../../api/useApi.js'
 import { useReferenceData } from '../../api/ReferenceDataContext.jsx'
 import { useI18n } from '../../i18n/I18nContext.jsx'
+import { useAuth } from '../../auth/AuthContext.jsx'
 import NeonTabs from '../../components/NeonTabs.jsx'
 import ModeSelect from '../../components/ModeSelect.jsx'
 import { ApiErrorAlert, Card, Skeleton } from '../../components/ui.jsx'
@@ -29,6 +30,27 @@ export default function PlayerProfile() {
   const playlistId = queue ? queue.ids.join(',') : null
 
   const summary = useApi((opts) => api.playerSummary(gamertag, lang, playlistId, opts), [gamertag, lang, playlistId])
+  const { account, setAccount } = useAuth()
+  const [linking, setLinking] = useState(false)
+  const isMine = account?.gamertag?.toLowerCase() === gamertag.toLowerCase()
+
+  // Con sesión, la búsqueda queda en el historial de la cuenta (además del de este navegador).
+  const accountId = account?.id
+  useEffect(() => {
+    if (!accountId) return
+    api.saveSearch(gamertag).catch(() => {})
+  }, [accountId, gamertag])
+
+  const linkProfile = async () => {
+    setLinking(true)
+    try {
+      setAccount(await api.updateAccount({ gamertag: data?.gamerTag ?? gamertag }))
+    } catch {
+      // Si falla, el botón queda disponible para reintentar.
+    } finally {
+      setLinking(false)
+    }
+  }
 
   // Al cambiar de modo se sigue mostrando lo anterior (atenuado) en vez de vaciar la pantalla.
   const previous = summary.previous
@@ -83,6 +105,17 @@ export default function PlayerProfile() {
             {!data && summary.loading ? t('players.profile.syncing') : `${t('players.profile.lastSync')} ${formatAgo(data?.lastSync, lang)}`}
           </span>
         </div>
+        <Link className="chip" to={`/integrity?gt=${encodeURIComponent(data?.gamerTag ?? gamertag)}`}
+          title={t('players.profile.fairPlayHint', { gamertag: data?.gamerTag ?? gamertag })}>
+          <ShieldCheck size={14} aria-hidden="true" />{t('players.profile.fairPlay')}
+        </Link>
+        {account && (isMine ? (
+          <span className="chip chip--best"><BadgeCheck size={14} aria-hidden="true" />{t('players.profile.mine')}</span>
+        ) : data && (
+          <button type="button" className="chip" onClick={linkProfile} disabled={linking}>
+            <UserRoundPlus size={14} aria-hidden="true" />{t('players.profile.setMine')}
+          </button>
+        ))}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 16px', border: '1px solid var(--line)', borderRadius: 12 }}>
           <Medal size={22} strokeWidth={1.5} className="muted" aria-hidden="true" />
           <div style={{ display: 'flex', flexDirection: 'column' }}>

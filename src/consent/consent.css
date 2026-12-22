@@ -1,0 +1,44 @@
+.consent {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  width: min(420px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-raised, #11161a);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+.consent h2 { margin: 0; font-size: 15px; }
+.consent p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.consent a { color: var(--lime); }
+.consent__now { color: var(--faint); font-size: 12px; }
+.consent__actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+.legal-links { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; }
+.legal-links a, .legal-links button {
+  padding: 0; border: 0; background: none; font: inherit; color: var(--faint); cursor: pointer;
+}
+.legal-links a:hover, .legal-links button:hover { color: var(--lime); }
+.sidebar--collapsed .legal-links { display: none; }
+.legal-page { max-width: 760px; display: flex; flex-direction: column; gap: 6px; line-height: 1.65; }
+.legal-page h2 { margin: 18px 0 2px; font-size: 17px; }
+.legal-page p, .legal-page li { margin: 0; color: var(--muted); font-size: 14px; }
+.legal-page ul { margin: 4px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.legal-page__meta { color: var(--faint); font-size: 12px; }
+.legal-page__draft {
+  padding: 10px 12px; border: 1px dashed var(--line-strong); border-radius: var(--radius-sm);
+  font-size: 12px; color: var(--faint);
+}
+.legal-page table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0; }
+.legal-page th, .legal-page td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--muted); vertical-align: top; }
+.legal-page th { color: var(--text, inherit); font-weight: 600; }
+.legal-nav { display: flex; gap: 14px; margin-bottom: 8px; font-size: 13px; }
+.legal-nav a { color: var(--muted); }
+.legal-nav a[aria-current='page'] { color: var(--lime); }
+@media (max-width: 760px) {
+  .consent { right: 8px; left: 8px; bottom: 8px; width: auto; }
+}

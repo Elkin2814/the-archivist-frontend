@@ -1,4 +1,4 @@
-import { ChartColumn, Home, Link2, Shield, Sparkles, Trophy, Users } from 'lucide-react'
+import { ChartColumn, Home, Link2, Shield, ShieldAlert, Sparkles, Swords, Trophy, UserRound, Users } from 'lucide-react'
 
 /** Secciones principales: las usan el menú lateral y la barra superior. */
 export const SECTIONS = [
@@ -8,7 +8,12 @@ export const SECTIONS = [
   { key: 'rankings', path: '/rankings', icon: Trophy, group: 'main' },
   { key: 'stats', path: '/stats', icon: ChartColumn, group: 'analysis' },
   { key: 'synergy', path: '/synergy', icon: Link2, group: 'analysis' },
-  { key: 'guides', path: '/guides', icon: Sparkles, group: 'analysis', badge: 'AI' },
+  { key: 'integrity', path: '/integrity', icon: ShieldAlert, group: 'analysis' },
+  { key: 'guides', path: '/guides', icon: Sparkles, group: 'analysis', badge: 'BETA' },
+  // Fuera del menú: solo dan título a la página.
+  { key: 'match', path: '/matches', icon: Swords, group: 'hidden' },
+  { key: 'account', path: '/account', icon: UserRound, group: 'hidden' },
+  { key: 'legal', path: '/legal', icon: Shield, group: 'hidden' },
 ]
 
 export function sectionFor(pathname) {

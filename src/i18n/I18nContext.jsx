@@ -44,7 +44,17 @@ export function I18nProvider({ children }) {
     [lang],
   )
 
-  const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t])
+  /** Plural: busca `${key}.one` cuando n es 1 y `${key}.other` en otro caso (o la clave sola). n va en {n}. */
+  const tn = useCallback(
+    (key, n, vars) => {
+      const suffix = n === 1 ? '.one' : '.other'
+      const hasForm = messages[lang]?.[key + suffix] ?? messages.es[key + suffix]
+      return t(hasForm ? key + suffix : key, { n, ...vars })
+    },
+    [lang, t],
+  )
+
+  const value = useMemo(() => ({ lang, setLang, t, tn }), [lang, setLang, t, tn])
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
 

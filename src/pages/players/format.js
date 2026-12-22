@@ -1,9 +1,11 @@
 /** Utilidades de formato compartidas por el perfil y el historial. */
 export function formatDate(iso, lang) {
   if (!iso) return '—'
-  return new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-CO', {
-    day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit',
-  }).format(new Date(iso))
+  const date = new Date(iso)
+  // El año solo se muestra si no es el actual: la base guarda partidas de años anteriores y sin año se confundirían.
+  const options = { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }
+  if (date.getFullYear() !== new Date().getFullYear()) options.year = 'numeric'
+  return new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-CO', options).format(date)
 }
 
 export function formatAgo(iso, lang) {

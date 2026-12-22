@@ -1,0 +1,33 @@
+/* Espacios publicitarios: discretos, etiquetados y con el mismo marco de vidrio que el resto. */
+.ad {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(150, 178, 162, 0.03);
+}
+.ad__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.ad__head a { color: var(--muted); letter-spacing: 0.08em; text-transform: none; font-size: 12px; }
+.ad__head a:hover { color: var(--lime); }
+.ad__unit { min-height: 90px; }
+.ad__preview {
+  display: grid;
+  place-items: center;
+  min-height: 90px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--faint);
+}
+.ad--sidebar .ad__preview { min-height: 250px; }

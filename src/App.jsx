@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import Layout from './components/Layout.jsx'
 import HomePage from './pages/HomePage.jsx'
@@ -13,10 +14,24 @@ import PlayerProfile from './pages/players/PlayerProfile.jsx'
 import PlayerOverview from './pages/players/PlayerOverview.jsx'
 import PlayerHistory from './pages/players/PlayerHistory.jsx'
 import RankingsLayout, { RankingsTop, RankingsDistribution, RankingsRecords } from './pages/rankings/RankingsPages.jsx'
-import StatsLayout, { StatsLeaders, StatsMaps, StatsUnits, StatsModes } from './pages/stats/StatsPages.jsx'
-import SynergyPage from './pages/SynergyPage.jsx'
-import GuidesPage from './pages/GuidesPage.jsx'
+import StatsLayout, { StatsLeaders, StatsMaps, StatsPowers, StatsModes } from './pages/stats/StatsPages.jsx'
 import NotFound from './pages/NotFound.jsx'
+import LegalPage from './legal/LegalPage.jsx'
+
+// Páginas pesadas o de uso ocasional: se descargan al abrirlas (el inicio carga más rápido).
+const MatchDetailPage = lazy(() => import('./pages/matchDetail/MatchDetailPage.jsx'))
+const IntegrityPage = lazy(() => import('./pages/IntegrityPage.jsx'))
+const SynergyPage = lazy(() => import('./pages/SynergyPage.jsx'))
+const GuidesPage = lazy(() => import('./pages/GuidesPage.jsx'))
+const account = (name) => lazy(() => import('./pages/account/AccountPages.jsx').then((m) => ({ default: m[name] })))
+const AccountPage = account('AccountPage')
+const LoginPage = account('LoginPage')
+const RegisterPage = account('RegisterPage')
+const VerifyPage = account('VerifyPage')
+const ForgotPage = account('ForgotPage')
+const ResetPage = account('ResetPage')
+const PremiumPage = account('PremiumPage')
+const SandboxCheckoutPage = account('SandboxCheckoutPage')
 
 export default function App() {
   return (
@@ -41,6 +56,8 @@ export default function App() {
           <Route path="overview" element={<PlayerOverview />} />
           <Route path="history" element={<PlayerHistory />} />
         </Route>
+        <Route path="players/:gamertag/matches/:matchId" element={<MatchDetailPage />} />
+        <Route path="matches/:matchId" element={<MatchDetailPage />} />
 
         <Route path="rankings" element={<RankingsLayout />}>
           <Route index element={<Navigate to="top" replace />} />
@@ -53,12 +70,24 @@ export default function App() {
           <Route index element={<Navigate to="leaders" replace />} />
           <Route path="leaders" element={<StatsLeaders />} />
           <Route path="maps" element={<StatsMaps />} />
-          <Route path="units" element={<StatsUnits />} />
+          <Route path="powers" element={<StatsPowers />} />
+          <Route path="units" element={<Navigate to="/stats/powers" replace />} />
           <Route path="modes" element={<StatsModes />} />
         </Route>
 
         <Route path="synergy" element={<SynergyPage />} />
+        <Route path="integrity" element={<IntegrityPage />} />
         <Route path="guides" element={<GuidesPage />} />
+        <Route path="account" element={<AccountPage />} />
+        <Route path="account/login" element={<LoginPage />} />
+        <Route path="account/register" element={<RegisterPage />} />
+        <Route path="account/verify" element={<VerifyPage />} />
+        <Route path="account/forgot" element={<ForgotPage />} />
+        <Route path="account/reset" element={<ResetPage />} />
+        <Route path="account/premium" element={<PremiumPage />} />
+        <Route path="account/checkout/sandbox" element={<SandboxCheckoutPage />} />
+        <Route path="legal/:doc" element={<LegalPage />} />
+        <Route path="legal" element={<Navigate to="/legal/privacy" replace />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

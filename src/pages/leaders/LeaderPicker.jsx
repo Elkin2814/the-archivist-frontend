@@ -1,12 +1,10 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
-import { useLeaderLink } from './leaderLink.js'
+import { FACTION_FILTERS, useLeaderLink } from './leaderLink.js'
 import { useReferenceData } from '../../api/ReferenceDataContext.jsx'
 import { useI18n } from '../../i18n/I18nContext.jsx'
 import LeaderAvatar from '../../components/LeaderAvatar.jsx'
 import { ApiErrorAlert, Card, Skeleton } from '../../components/ui.jsx'
-
-const FILTERS = ['ALL', 'UNSC', 'BANISHED']
 
 /** Selector completo de los 16 líderes, filtrable por facción. */
 export default function LeaderPicker({ onPick, action }) {
@@ -26,7 +24,7 @@ export default function LeaderPicker({ onPick, action }) {
       action={
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <div className="chips" role="group" aria-label={t('leaders.faction')}>
-            {FILTERS.map((f) => (
+            {FACTION_FILTERS.map((f) => (
               <button key={f} type="button" className="chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
                 {t(`faction.${f}`)}
               </button>

@@ -6,3 +6,6 @@ export function useLeaderLink() {
   const tab = pathname.split('/')[3] ?? 'overview'
   return (leader) => `/leaders/${leader.key.toLowerCase()}/${tab}`
 }
+
+/** Filtros por facción del selector de líderes. */
+export const FACTION_FILTERS = ['ALL', 'UNSC', 'BANISHED']

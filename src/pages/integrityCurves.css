@@ -1,0 +1,57 @@
+/* ============================================================
+   Juego limpio: curvas (suministros, energía, experiencia de mando...). Prefijo ic-.
+   Estilo sobrio: una línea, una franja gris y el número grande arriba.
+   ============================================================ */
+
+.ic-metrics { display: flex; gap: 8px; margin-bottom: 18px; padding-bottom: 4px; overflow-x: auto; scrollbar-width: thin; }
+.ic-metrics .chip { flex: 0 0 auto; }
+
+.ic { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ic-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.ic-head__value { font: 600 38px/1 var(--font-head); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.ic-head__delta { color: var(--muted); font-size: 14px; }
+.ic-badge {
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ic-badge--inside { border-color: rgba(181, 242, 61, 0.4); background: var(--lime-soft); color: var(--lime); }
+.ic-badge--above { border-color: rgba(255, 122, 107, 0.5); background: rgba(255, 122, 107, 0.1); color: #ffb3a9; }
+.ic-badge--below { color: var(--muted); }
+.ic-sub { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 8px; font-size: 13px; color: var(--muted); }
+.ic-sub strong { color: var(--text); font-weight: 600; }
+
+.ic-wrap { min-width: 0; }
+.ic-svg { display: block; max-width: 100%; touch-action: pan-y; cursor: crosshair; outline: none; }
+.ic-svg:focus-visible { outline: 1px solid var(--lime); outline-offset: 2px; border-radius: 6px; }
+.ic-grid { stroke: currentColor; stroke-opacity: 0.08; }
+.ic-axis { fill: var(--faint); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.ic-band { fill: currentColor; fill-opacity: 0.08; }
+.ic-line { fill: none; stroke: var(--lime); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.ic-cross { stroke: var(--muted); stroke-opacity: 0.5; stroke-dasharray: 3 3; }
+.ic-dot { fill: var(--lime); }
+.ic-dot-ring { fill: var(--lime); fill-opacity: 0.2; }
+
+.ic-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.ic-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.ic-legend__line { width: 16px; height: 3px; border-radius: 2px; background: var(--lime); }
+.ic-legend__band { width: 16px; height: 10px; border-radius: 2px; background: currentColor; opacity: 0.18; }
+.ic-hint { margin: 8px 0 0; font-size: 13px; }
+
+.ic-table { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.ic-table summary { cursor: pointer; width: fit-content; }
+.ic-table summary:hover { color: var(--lime); }
+.ic-table table { width: 100%; margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ic-table th, .ic-table td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.ic-table thead th { color: var(--faint); font-weight: 500; }
+.ic-table tbody th { color: var(--text); font-weight: 500; text-align: left; }
+.ic-table thead th:first-child { text-align: left; }
+
+@media (max-width: 640px) {
+  .ic-head__value { font-size: 32px; }
+  /* Pista de que hay más métricas a la derecha. */
+  .ic-metrics { padding-right: 24px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+}

@@ -1,0 +1,234 @@
+/* ============================================================
+   Pantallas del meta (mapas, modos, poderes, sinergias, rankings,
+   inicio). Prefijo mx-. Usa los tokens de index.css.
+   ============================================================ */
+
+.mx-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.mx-filters__sep { width: 1px; height: 20px; background: var(--line); }
+
+/* ---------- Retratos apilados ---------- */
+.mx-stack { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.mx-stack__faces { display: inline-flex; flex-shrink: 0; }
+.mx-stack__face { position: relative; display: inline-flex; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg-raised); }
+.mx-stack__face + .mx-stack__face { margin-left: -9px; }
+.mx-stack__names {
+  overflow: hidden;
+  font: 500 15px var(--font-head);
+  letter-spacing: 0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- UNSC contra Desterrados ---------- */
+.mx-faction {
+  display: grid;
+  grid-template-columns: 46px minmax(60px, 1fr) 46px;
+  align-items: center;
+  gap: 8px;
+  min-width: 170px;
+  font: 600 13px var(--font-head);
+}
+.mx-faction--compact { grid-template-columns: 40px minmax(40px, 1fr) 40px; min-width: 130px; }
+.mx-faction__val--unsc { color: var(--unsc); text-align: right; }
+.mx-faction__val--ban { color: var(--banished); }
+.mx-faction__bar {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--banished);
+}
+.mx-faction__unsc {
+  position: absolute; inset: 0 auto 0 0;
+  background: var(--unsc);
+  border-right: 2px solid var(--bg-raised);
+}
+.mx-faction__mid {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.mx-faction--dim .mx-faction__bar { opacity: 0.25; }
+.mx-faction--dim .mx-faction__val { color: var(--faint); }
+
+/* ---------- Ícono de poder ---------- */
+.mx-power-icon {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: radial-gradient(circle at 30% 20%, rgba(181, 242, 61, 0.12), transparent 70%), var(--bg-raised);
+  color: var(--lime);
+}
+.mx-power-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Columnas (actividad / duración) ---------- */
+.mx-cols { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.mx-cols__tip { display: flex; align-items: baseline; gap: 10px; min-height: 22px; font-size: 13px; color: var(--muted); }
+.mx-cols__tip strong { font: 600 18px var(--font-head); color: var(--text); }
+.mx-cols__plot {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.mx-cols__col {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.mx-cols__col > span {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: rgba(181, 242, 61, 0.45);
+  transition: background 0.15s;
+}
+.mx-cols__col:hover > span, .mx-cols__col.is-on > span, .mx-cols__col:focus-visible > span { background: var(--lime); }
+.mx-cols__col:focus-visible { outline: none; }
+.mx-cols__axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--faint); }
+
+/* ---------- KPI ---------- */
+.mx-kpi { gap: 8px; }
+.mx-trend { font: 600 13px var(--font-body); }
+
+/* ---------- Tablas del meta ---------- */
+.mx-table td { vertical-align: middle; }
+.mx-table td.mx-num, .mx-num { font: 600 15px var(--font-head); text-align: right; }
+.mx-table th.mx-num { font: 500 11px var(--font-body); text-align: right; }
+.mx-table tr.is-link { cursor: pointer; }
+.mx-share { display: grid; grid-template-columns: minmax(60px, 120px) 48px; align-items: center; gap: 10px; }
+.mx-leaders { display: flex; gap: 6px; align-items: center; }
+.mx-leaders__item { display: inline-flex; align-items: center; gap: 5px; font: 600 13px var(--font-head); color: var(--muted); }
+
+.mx-mapname { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.mx-mapname__thumb {
+  width: 54px; height: 34px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(95, 212, 204, 0.14), rgba(232, 146, 92, 0.12));
+}
+.mx-mapname__thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Matriz de sinergia ---------- */
+.mx-matrix-wrap { overflow-x: auto; }
+.mx-matrix { border-collapse: separate; border-spacing: 3px; margin: 0 auto; }
+.mx-matrix th { padding: 0; font-weight: 400; }
+.mx-matrix__cell {
+  width: 38px; height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--glass);
+  font: 600 11px var(--font-head);
+  color: rgba(9, 12, 11, 0.85);
+  transition: transform 0.12s, border-color 0.12s;
+}
+.mx-matrix__cell:hover, .mx-matrix__cell:focus-visible { transform: scale(1.12); border-color: var(--text); outline: none; position: relative; z-index: 1; }
+.mx-matrix__cell--empty { color: var(--faint); cursor: default; }
+.mx-matrix__cell--empty:hover { transform: none; border-color: transparent; }
+.mx-matrix__cell.is-cross { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5); }
+.mx-matrix__head { display: inline-flex; padding: 2px; }
+.mx-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-size: 12px; color: var(--muted); }
+.mx-legend__ramp {
+  width: 160px; height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff7a6b, #5b4a44 45%, #3a443d 50%, #4d5e2b 55%, #b5f23d);
+}
+.mx-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+}
+
+/* ---------- Distribución de rangos ---------- */
+.mx-ranks { display: flex; flex-direction: column; gap: 12px; }
+.mx-rank {
+  display: grid;
+  grid-template-columns: minmax(96px, 150px) minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 14px;
+}
+.mx-rank__name { display: flex; align-items: center; gap: 10px; font: 500 16px var(--font-head); letter-spacing: 0.04em; }
+.mx-rank__dot { width: 10px; height: 10px; border-radius: 3px; transform: rotate(45deg); }
+.mx-rank__track { display: flex; height: 22px; overflow: hidden; border-radius: 6px; background: var(--glass); }
+.mx-rank__seg { height: 100%; border-right: 2px solid var(--bg-raised); background: var(--lime); transition: opacity 0.15s; }
+.mx-rank__seg:last-child { border-right: 0; }
+.mx-rank__seg:hover { opacity: 0.75; }
+.mx-rank__value { font: 600 16px var(--font-head); text-align: right; }
+
+/* ---------- Récords ---------- */
+.mx-record__hero { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.mx-record__value { font: 600 34px/1 var(--font-head); color: var(--lime); }
+.mx-record__unit { font-size: 13px; color: var(--muted); }
+.mx-record__who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mx-record__who a, .mx-record__who strong { overflow: hidden; font: 500 18px var(--font-head); text-overflow: ellipsis; white-space: nowrap; }
+.mx-record__who a:hover { color: var(--lime); }
+.mx-record__list { margin: 0; padding: 0; list-style: none; }
+.mx-record__list li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.mx-record__list a:hover { color: var(--lime); }
+.mx-vs { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--faint); }
+
+/* ---------- Clasificación ---------- */
+.mx-player { display: inline-flex; align-items: center; gap: 10px; font: 500 15px var(--font-head); letter-spacing: 0.03em; }
+.mx-player:hover { color: var(--lime); }
+.mx-rankpos { font: 600 15px var(--font-head); color: var(--muted); }
+.mx-rankpos--top { color: var(--lime); }
+.mx-designation { display: inline-flex; flex-direction: column; line-height: 1.2; }
+.mx-designation small { font-size: 12px; color: var(--faint); }
+.mx-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* ---------- Inicio ---------- */
+.mx-mini { display: flex; flex-direction: column; }
+.mx-mini__row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) minmax(50px, 90px) 52px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mx-mini__row:last-child { border-bottom: 0; }
+.mx-mini__pos { font: 600 13px var(--font-head); color: var(--faint); }
+.mx-mini__val { font: 600 15px var(--font-head); text-align: right; }
+.mx-card-foot { display: flex; align-items: center; justify-content: flex-end; margin-top: auto; }
+
+/* ---------- Poderes ---------- */
+.mx-power-row { grid-template-columns: 40px minmax(0, 1.4fr) minmax(90px, 1fr) 70px 90px 70px; }
+.mx-power-row--compact { grid-template-columns: 36px minmax(0, 1fr) 60px 64px; }
+
+@media (max-width: 640px) {
+  .mx-power-row { grid-template-columns: 36px minmax(0, 1fr) 58px 52px; gap: 10px; }
+  .mx-hide-sm { display: none !important; }
+  .mx-filters__sep { display: none; }
+  .mx-rank { grid-template-columns: 92px minmax(0, 1fr) 52px; gap: 10px; }
+  .mx-record__value { font-size: 28px; }
+  .mx-matrix__cell { width: 30px; height: 30px; font-size: 10px; }
+}
