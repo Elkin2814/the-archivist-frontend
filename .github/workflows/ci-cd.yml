@@ -54,5 +54,6 @@ jobs:
           build-args: |
             VITE_API_URL=/api
             VITE_SITE_URL=https://the-archivist.galerasignis.com
+            VITE_CONTACT_EMAIL=cartographer2814@gmail.com
           cache-from: type=gha
           cache-to: type=gha,mode=max
