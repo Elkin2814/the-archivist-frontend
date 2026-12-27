@@ -7,6 +7,7 @@ import {
 import { api } from '../../api/client.js'
 import { useApi } from '../../api/useApi.js'
 import { useAuth } from '../../auth/AuthContext.jsx'
+import { PAYMENTS_ENABLED } from '../../config/features.js'
 import { useI18n } from '../../i18n/I18nContext.jsx'
 import { Card, Empty, Skeleton } from '../../components/ui.jsx'
 import { longDate, timeAgo } from '../../components/metaFormat.js'
@@ -568,9 +569,11 @@ export function AccountPage() {
           <h2>{account.displayName ?? account.email}</h2>
           <span className="faint">{account.email} · {t('account.since', { date: longDate(account.createdAt, lang) })}</span>
         </div>
-        <span className={`chip ${premium ? 'chip--best' : ''}`}>
-          {premium ? t('account.badge.premium', { date: longDate(account.premium.until, lang) }) : t('account.badge.free')}
-        </span>
+        {PAYMENTS_ENABLED && (
+          <span className={`chip ${premium ? 'chip--best' : ''}`}>
+            {premium ? t('account.badge.premium', { date: longDate(account.premium.until, lang) }) : t('account.badge.free')}
+          </span>
+        )}
         <button type="button" className="btn" onClick={() => { navigate('/', { replace: true }); logout() }}>
           <LogOut size={15} aria-hidden="true" />{t('account.logout')}
         </button>
@@ -587,28 +590,32 @@ export function AccountPage() {
 
       <div className="grid grid--2">
         <ProfileCard account={account} setAccount={setAccount} />
-        <Card eyebrow={t('account.premium.eyebrow')} title={t('account.premium.cardTitle')} icon={Sparkles}>
-          {premium ? (
-            <>
-              <p className="muted" style={{ margin: 0 }}>{t('account.premium.active', { date: longDate(account.premium.until, lang) })}</p>
-              <p className="faint" style={{ margin: 0 }}>{account.premium.autoRenew ? t('account.premium.renews') : t('account.premium.noRenew')}</p>
-              {account.premium.autoRenew && (
-                <button type="button" className="btn" onClick={async () => {
-                  await api.cancelRenewal()
-                  setAccount({ ...account, premium: { ...account.premium, autoRenew: false } })
-                }}>{t('account.premium.cancel')}</button>
-              )}
-            </>
-          ) : (
-            <>
-              <p className="muted" style={{ margin: 0 }}>{t('account.premium.pitch')}</p>
-              <Link to="/account/premium" className="btn btn--primary" style={{ alignSelf: 'flex-start' }}>{t('account.premium.see')}</Link>
-            </>
-          )}
-        </Card>
+        {PAYMENTS_ENABLED ? (
+          <Card eyebrow={t('account.premium.eyebrow')} title={t('account.premium.cardTitle')} icon={Sparkles}>
+            {premium ? (
+              <>
+                <p className="muted" style={{ margin: 0 }}>{t('account.premium.active', { date: longDate(account.premium.until, lang) })}</p>
+                <p className="faint" style={{ margin: 0 }}>{account.premium.autoRenew ? t('account.premium.renews') : t('account.premium.noRenew')}</p>
+                {account.premium.autoRenew && (
+                  <button type="button" className="btn" onClick={async () => {
+                    await api.cancelRenewal()
+                    setAccount({ ...account, premium: { ...account.premium, autoRenew: false } })
+                  }}>{t('account.premium.cancel')}</button>
+                )}
+              </>
+            ) : (
+              <>
+                <p className="muted" style={{ margin: 0 }}>{t('account.premium.pitch')}</p>
+                <Link to="/account/premium" className="btn btn--primary" style={{ alignSelf: 'flex-start' }}>{t('account.premium.see')}</Link>
+              </>
+            )}
+          </Card>
+        ) : (
+          <PasswordCard />
+        )}
       </div>
-      <div className="grid grid--3">
-        <PasswordCard />
+      <div className={`grid ${PAYMENTS_ENABLED ? 'grid--3' : 'grid--2'}`}>
+        {PAYMENTS_ENABLED && <PasswordCard />}
         <SessionsCard />
         <SearchesCard />
       </div>

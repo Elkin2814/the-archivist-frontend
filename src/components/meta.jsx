@@ -1,10 +1,11 @@
 import { useId, useState } from 'react'
-import { Zap } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { useReferenceData } from '../api/ReferenceDataContext.jsx'
 import LeaderAvatar from './LeaderAvatar.jsx'
 import { pct } from './statsFormat.js'
 import { RANK_BANDS } from './metaFormat.js'
+import { powerType } from './gameNames.js'
+import PowerGlyph from './PowerGlyph.jsx'
 import './meta.css'
 
 /** Grupo de chips de un solo valor. `options`: [{ value, label }]. */
@@ -90,13 +91,11 @@ export function FactionBar({ rate, compact = false }) {
   )
 }
 
-/** Imagen oficial de un poder (si la Metadata la tiene); si no, un rayo del mismo tamaño. */
-export function PowerIcon({ url, size = 34, title }) {
-  const [broken, setBroken] = useState(null)
-  const show = url && broken !== url
+/** Ícono de un poder según lo que hace: la API oficial no publica ninguna imagen de poder. */
+export function PowerIcon({ powerKey, size = 34, title }) {
   return (
-    <span className="mx-power-icon" style={{ width: size, height: size }} title={title} aria-hidden="true">
-      {show ? <img src={url} alt="" loading="lazy" decoding="async" onError={() => setBroken(url)} /> : <Zap size={Math.round(size * 0.5)} strokeWidth={1.5} />}
+    <span className={`mx-power-icon mx-power-icon--${powerType(powerKey)}`} style={{ width: size, height: size }} title={title} aria-hidden="true">
+      <PowerGlyph powerKey={powerKey} size={Math.round(size * 0.5)} />
     </span>
   )
 }

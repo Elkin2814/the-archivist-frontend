@@ -2,7 +2,6 @@
  * Configuración de anuncios por variables de entorno de Vite (no son secretos: AdSense las muestra en el HTML).
  *   VITE_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX
  *   VITE_ADSENSE_SLOTS=home-inline:1234567890,page-bottom:2345678901,sidebar:3456789012
- *   VITE_ADS_PREVIEW=true   (muestra recuadros de muestra aunque no haya AdSense; por defecto solo en desarrollo)
  */
 const env = import.meta.env
 
@@ -16,8 +15,6 @@ const slots = Object.fromEntries(
 )
 
 export const adSlotId = (placement) => slots[placement] ?? null
-
-export const adsPreview = () => env.VITE_ADS_PREVIEW === 'true' || (env.DEV && env.VITE_ADS_PREVIEW !== 'false')
 
 let loaded = false
 

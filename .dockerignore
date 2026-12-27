@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.github
+.env
+.env.*
+!.env.example
+_to_delete_tmp
+*.md
+Dockerfile
+.dockerignore

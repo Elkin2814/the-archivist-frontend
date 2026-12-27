@@ -24,8 +24,7 @@ export default function IntegrityMatch({ gamertag, matchId, focusSignal, onClose
   const { t } = useI18n()
   const { mapName, playlistName } = useReferenceData()
   const detail = useApi((opts) => api.matchDetail(matchId, gamertag, opts), [matchId, gamertag])
-  const data = detail.data
-  const { view, timeline } = useMatchView(data)
+  const { data, view, timeline } = useMatchView(detail.data)
   const [focus, pick] = useEventFocus()
   const top = useRef(null)
   useEffect(() => {

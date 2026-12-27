@@ -11,6 +11,7 @@ import MatchCharts from './MatchCharts.jsx'
 import MatchEvents from './MatchEvents.jsx'
 import MatchMatrix from './MatchMatrix.jsx'
 import MatchSignals from './MatchSignals.jsx'
+import MatchStory from './MatchStory.jsx'
 import { HeadToHead, PlayersTable, PowersUsed } from './MatchStats.jsx'
 import { useEventFocus, useMatchView } from './useMatchView.js'
 import './matchDetail.css'
@@ -41,8 +42,7 @@ export default function MatchDetailPage() {
     </button>
   )
 
-  const data = detail.data
-  const { view, timeline } = useMatchView(data)
+  const { data, view, timeline } = useMatchView(detail.data)
   const [focus, pick] = useEventFocus()
 
   let body
@@ -67,6 +67,7 @@ export default function MatchDetailPage() {
       <>
         <Header data={data} view={view} gamertag={gamertag} mapLabel={mapName(data.mapId) ?? t('history.unknownMap')} modeLabel={playlistName(data.playlistId)} />
         <MatchSignals detail={data} view={view} onPick={pick} />
+        <MatchStory matchId={data.matchId} view={view} />
         <HeadToHead view={view} />
         <MatchCharts detail={data} view={view} />
         <PlayersTable view={view} />

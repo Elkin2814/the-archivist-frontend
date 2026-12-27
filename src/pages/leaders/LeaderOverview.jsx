@@ -4,6 +4,7 @@ import { api } from '../../api/client.js'
 import { useApi } from '../../api/useApi.js'
 import { useReferenceData } from '../../api/ReferenceDataContext.jsx'
 import { useI18n } from '../../i18n/I18nContext.jsx'
+import FairEffect from '../../components/FairEffect.jsx'
 import LeaderAvatar from '../../components/LeaderAvatar.jsx'
 import { SampleNote, VerdictBadge, WinRateMeter } from '../../components/stats.jsx'
 import {
@@ -219,6 +220,8 @@ export default function LeaderOverview() {
           )}
         </Card>
       </div>
+
+      <FairEffect leader={leader} />
 
       <div className="grid grid--2">
         <Card eyebrow={t('leaders.overview.mapsEyebrow')} title={t('leaders.overview.maps')} icon={MapIcon}>

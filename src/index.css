@@ -936,6 +936,7 @@ button.chip:hover { color: var(--text); border-color: var(--line-strong); }
   text-transform: uppercase;
   white-space: nowrap;
 }
+@media (max-width: 640px) { .more { white-space: normal; } }
 .more__icon {
   display: grid;
   place-items: center;

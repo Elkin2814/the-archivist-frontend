@@ -11,6 +11,7 @@ import { LeaderCell, SampleNote, VerdictBadge, WinRateMeter } from '../../compon
 import { gameModeKey, hasData, pct, shortMapId, toneOf, useLeaderResolver } from '../../components/statsFormat.js'
 import { ChipGroup, Columns, FactionBar, MetaFilters, PowerIcon } from '../../components/meta.jsx'
 import { formatMinutes, metaFilters, numberFormat, powerLabel } from '../../components/metaFormat.js'
+import { powerType } from '../../components/gameNames.js'
 import { ApiErrorAlert, Bar, Card, Empty, SkeletonRows } from '../../components/ui.jsx'
 
 export default function StatsLayout() {
@@ -124,7 +125,7 @@ export function StatsLeaders() {
                 </table>
               </div>
             )}
-            <p className="note">{t('stats.leaders.tierNote')}</p>
+            <p className="note">{t('stats.leaders.tierNote')} {t('fair.callout')} <Link to={`/guides/meta${f.teamSize ? `?size=${f.teamSize}` : ''}`} style={{ color: 'var(--lime)' }}>{t('fair.link')}</Link></p>
           </Card>
 
           <div className="grid grid--2">
@@ -310,7 +311,7 @@ export function StatsMaps() {
 
 /** Poderes de un líder: con qué frecuencia se usan y cómo le va al jugador en las partidas en que los lanza. */
 export function PowersTable({ leaderId, filters, compact = false }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const report = useApi((opts) => (leaderId == null ? Promise.resolve(null) : api.statsPowers({ ...filters, leaderId }, opts)), [leaderId, filters])
   const shown = report.data ?? report.previous
   if (report.error) return <ApiErrorAlert error={report.error} />
@@ -323,10 +324,10 @@ export function PowersTable({ leaderId, filters, compact = false }) {
     <div className="rows" style={dimmed(report.loading, shown)}>
       {list.map((p) => {
         const enough = hasData(p.whenUsed)
-        const name = powerLabel(p)
+        const name = powerLabel(p, lang)
         return (
           <div key={p.powerKey} className={`row ${compact ? 'mx-power-row--compact' : 'mx-power-row'}`}>
-            <PowerIcon url={p.imageUrl} size={compact ? 32 : 38} title={name} />
+            <PowerIcon powerKey={p.powerKey} size={compact ? 32 : 38} title={t(`power.type.${powerType(p.powerKey)}`)} />
             <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
               <span className="row__name" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</span>
               <span className="faint" style={{ fontSize: 12 }}>{t('stats.powers.castsPer', { n: p.castsPerMatch })}</span>

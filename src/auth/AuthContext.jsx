@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { api } from '../api/client.js'
+import { ACCOUNTS_ENABLED } from '../config/features.js'
 
 /**
  * Sesión de la cuenta. El token vive en una cookie httpOnly que pone el backend: aquí solo se guarda el perfil que
@@ -9,7 +10,7 @@ const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
   const [account, setAccount] = useState(null)
-  const [ready, setReady] = useState(false)
+  const [ready, setReady] = useState(!ACCOUNTS_ENABLED)
 
   const refresh = useCallback(async () => {
     try {
@@ -25,6 +26,7 @@ export function AuthProvider({ children }) {
 
   // Primera carga: la respuesta llega en un callback (no hay setState síncrono dentro del efecto).
   useEffect(() => {
+    if (!ACCOUNTS_ENABLED) return undefined // sin cuentas no hay sesión que consultar
     let alive = true
     api.session()
       .then((next) => alive && setAccount(next?.id ? next : null))

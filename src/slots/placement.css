@@ -21,13 +21,11 @@
 .ad__head a { color: var(--muted); letter-spacing: 0.08em; text-transform: none; font-size: 12px; }
 .ad__head a:hover { color: var(--lime); }
 .ad__unit { min-height: 90px; }
-.ad__preview {
-  display: grid;
-  place-items: center;
+/* Espacio reservado sin anuncio: invisible, solo mantiene la altura para que luego el anuncio no mueva la página. */
+.ad--empty {
   min-height: 90px;
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  color: var(--faint);
+  padding: 0;
+  border: 0;
+  background: none;
 }
-.ad--sidebar .ad__preview { min-height: 250px; }
+.ad--sidebar.ad--empty { min-height: 250px; }

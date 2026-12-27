@@ -5,7 +5,7 @@ import { onOpenConsentPanel, setAdsConsent, useConsent } from './consent.js'
 import './consent.css'
 
 /** Aviso de cookies: aparece hasta que la persona decide, y se puede reabrir desde el pie del menú. */
-export default function CookieBanner() {
+export default function ConsentNotice() {
   const { t } = useI18n()
   const consent = useConsent()
   const [reopened, setReopened] = useState(false)

@@ -9,7 +9,7 @@ import { defineConfig, loadEnv } from 'vite'
  * Sin la variable correspondiente, ese archivo no se genera (y se avisa), para no publicar valores falsos.
  */
 const PUBLIC_PATHS = ['/', '/leaders', '/players', '/rankings/top', '/rankings/distribution', '/rankings/records',
-  '/stats/leaders', '/stats/maps', '/stats/powers', '/stats/modes', '/synergy', '/integrity', '/guides',
+  '/stats/leaders', '/stats/maps', '/stats/powers', '/stats/modes', '/synergy', '/integrity', '/guides/plan', '/guides/ask', '/guides/meta', '/guides/model',
   '/legal/privacy', '/legal/terms', '/legal/cookies']
 
 function seoFiles(env) {

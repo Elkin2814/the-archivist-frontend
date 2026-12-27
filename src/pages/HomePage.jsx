@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { Activity, Clock, Crown, Flame, Link2, Map as MapIcon, Search, Swords, TrendingUp } from 'lucide-react'
+import { Activity, Clock, Crown, Flame, Link2, Map as MapIcon, MessageCircleQuestionMark, Search, Sparkles, Swords, TrendingUp } from 'lucide-react'
 import { api } from '../api/client.js'
 import { useApi } from '../api/useApi.js'
 import { useReferenceData } from '../api/ReferenceDataContext.jsx'
@@ -10,7 +10,7 @@ import LeaderAvatar from '../components/LeaderAvatar.jsx'
 import { hasData, pct, shortMapId, toneOf, useLeaderResolver } from '../components/statsFormat.js'
 import { Columns, LeaderStack } from '../components/meta.jsx'
 import { numberFormat, shortDate, timeAgo } from '../components/metaFormat.js'
-import AdSlot from '../ads/AdSlot.jsx'
+import { AdSlot } from '../components/optionalParts.jsx'
 import { Bar, Card, Empty, MoreLink, Skeleton } from '../components/ui.jsx'
 import { GAMERTAG_RE, pushRecent, readRecent } from './players/recent.js'
 import '../components/meta.css'
@@ -38,6 +38,31 @@ function LeaderName({ stat }) {
       <LeaderAvatar leader={leader} size={26} />
       <span className="row__name" style={{ fontSize: 15, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{leader.alias}</span>
     </Link>
+  )
+}
+
+/** Entrada directa a la IA: la pregunta viaja en el estado de la navegación, no en la dirección. */
+function AskAi() {
+  const { t } = useI18n()
+  const navigate = useNavigate()
+  const [question, setQuestion] = useState('')
+  const ask = (text) => text.trim() && navigate('/guides/ask', { state: { question: text.trim() } })
+  return (
+    <Card eyebrow={t('home.ai.eyebrow')} title={t('home.ai.title')} icon={Sparkles}>
+      <p className="muted" style={{ margin: 0 }}>{t('home.ai.body')}</p>
+      <form onSubmit={(e) => { e.preventDefault(); ask(question) }} style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        <label htmlFor="home-ask" className="sr-only">{t('ask.title')}</label>
+        <div className="search" style={{ flex: '1 1 280px' }}>
+          <MessageCircleQuestionMark size={17} strokeWidth={1.5} aria-hidden="true" />
+          <input id="home-ask" value={question} maxLength={300} autoComplete="off" placeholder={t('ask.placeholder')} onChange={(e) => setQuestion(e.target.value)} />
+        </div>
+        <button type="submit" className="btn btn--primary" disabled={!question.trim()}>{t('ask.submit')}</button>
+      </form>
+      <div className="chips">
+        {[1, 4, 5].map((n) => <button key={n} type="button" className="chip" onClick={() => ask(t(`ask.ex.${n}`))}>{t(`ask.ex.${n}`)}</button>)}
+        <Link to="/guides/plan" className="chip chip--best">{t('home.ai.plan')}</Link>
+      </div>
+    </Card>
   )
 }
 
@@ -110,6 +135,8 @@ export default function HomePage() {
           </div>
         )}
       </section>
+
+      <AskAi />
 
       <div className="grid grid--kpi">
         <section className="card card--flat mx-kpi">

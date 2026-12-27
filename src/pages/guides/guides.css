@@ -1,0 +1,199 @@
+/* ============================================================
+   Guías de la IA (plan, preguntas, meta justo, ficha) y el
+   análisis dentro de una partida. Prefijo ai-.
+   ============================================================ */
+
+.ai-lead { margin: 0; font-size: 14px; }
+.ai-self { align-self: flex-start; }
+.btn--sm { height: 34px; padding: 0 14px; font-size: 12px; letter-spacing: 0.1em; }
+
+.ai-plan { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.ai-ask { grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.3fr); }
+.ai-ask__side, .ai-ask__result { display: flex; flex-direction: column; gap: 18px; min-width: 0; scroll-margin-top: 16px; }
+@media (max-width: 1100px) {
+  .ai-plan, .ai-ask { grid-template-columns: minmax(0, 1fr); }
+}
+
+.ai-block { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ai-block h4, .ai-how__head h2 { margin: 0; font: 600 15px var(--font-head); letter-spacing: 0.05em; }
+.ai-block h4 { display: flex; align-items: center; gap: 7px; }
+.ai-block h4:not(:first-child) { margin-top: 10px; }
+
+/* ---------- Equipos y elección de líder ---------- */
+
+.ai-teams { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.ai-teams__vs { font: 600 18px var(--font-head); letter-spacing: 0.1em; color: var(--faint); }
+.ai-team { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 14px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.ai-team--mine { border-color: rgba(181, 242, 61, 0.28); }
+.ai-team--theirs { border-color: rgba(255, 122, 107, 0.28); }
+.ai-team__slots { display: flex; justify-content: center; gap: 10px; }
+.ai-slot { position: relative; display: flex; flex: 0 1 84px; flex-direction: column; align-items: center; gap: 7px; min-width: 0; }
+.ai-slot__face {
+  display: grid; place-items: center;
+  width: 62px; height: 62px; padding: 0;
+  border: 1px dashed var(--line-strong); border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--faint);
+}
+.ai-slot__face:hover { color: var(--lime); border-color: var(--lime); }
+.ai-slot__face[aria-pressed='true'] { border: 2px solid var(--lime); color: var(--lime); }
+.ai-team--theirs .ai-slot__face[aria-pressed='true'] { border-color: var(--loss); color: var(--loss); }
+.ai-slot__name { max-width: 100%; overflow: hidden; font: 500 13px var(--font-head); color: var(--muted); text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.ai-slot__clear {
+  position: absolute; top: -4px; right: calc(50% - 38px);
+  display: grid; place-items: center;
+  width: 24px; height: 24px; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  background: var(--bg-raised); color: var(--muted);
+}
+.ai-slot__clear:hover { color: var(--loss); border-color: var(--loss); }
+
+.ai-picker { display: flex; flex-direction: column; gap: 10px; }
+.ai-picker__grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px 4px; }
+.ai-picker__item {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  min-width: 0; padding: 7px 2px;
+  border: 1px solid transparent; border-radius: var(--radius-sm);
+  background: none; color: var(--muted);
+}
+.ai-picker__item span:last-child { max-width: 100%; overflow: hidden; font: 500 12px var(--font-head); text-overflow: ellipsis; white-space: nowrap; }
+.ai-picker__item:hover { background: var(--glass-strong); color: var(--text); }
+.ai-picker__item[aria-pressed='true'] { border-color: rgba(181, 242, 61, 0.5); color: var(--lime); }
+.ai-context { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.ai-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Probabilidad ---------- */
+
+.ai-chance { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 6px 14px; }
+.ai-chance__value { font: 600 48px/1 var(--font-head); letter-spacing: 0.01em; }
+.ai-chance p { grid-column: 1 / -1; margin: 4px 0 0; font-size: 15px; }
+.ai-chance__bar { position: relative; grid-column: 1 / -1; display: block; height: 10px; margin-top: 8px; overflow: hidden; border-radius: 999px; background: var(--loss); }
+.ai-chance__mine { position: absolute; inset: 0 auto 0 0; border-right: 2px solid var(--bg-raised); background: var(--win); }
+/* Margen de error: una franja oscura sobre la frontera entre los dos colores. */
+.ai-chance__range { position: absolute; top: 0; bottom: 0; background: rgba(9, 12, 11, 0.34); }
+.ai-chance__mid { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(9, 12, 11, 0.7); }
+
+.ai-effect { display: grid; grid-template-columns: minmax(56px, 1fr) 46px; align-items: center; gap: 10px; min-width: 116px; }
+.ai-effect__value { font: 600 15px var(--font-head); text-align: right; white-space: nowrap; }
+
+.ai-leader-line { grid-template-columns: 32px minmax(0, 1fr) minmax(116px, 0.8fr); gap: 12px; padding: 9px 0; }
+.ai-power { grid-template-columns: 34px minmax(0, 1fr) minmax(116px, 0.7fr); gap: 12px; padding: 9px 0; }
+.ai-power__text { display: flex; flex-direction: column; min-width: 0; font-size: 12.5px; }
+.ai-power__text .row__name { overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.ai-units { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 28px; }
+.ai-unit-icon { display: grid; place-items: center; width: 34px; height: 34px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }
+.ai-unit-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Cómo jugar ---------- */
+
+.ai-how { display: flex; flex-direction: column; gap: 18px; }
+.ai-how__head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.ai-how__head h2 { font-size: 24px; }
+.ai-how__head .more { margin-left: auto; }
+.ai-insight {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin: 0; padding: 14px 16px;
+  border: 1px solid rgba(181, 242, 61, 0.25); border-radius: var(--radius-sm);
+  background: rgba(181, 242, 61, 0.05);
+  font-size: 15px;
+}
+.ai-insight svg { flex: none; margin-top: 2px; color: var(--lime); }
+
+.ai-styles { display: grid; gap: 10px; }
+.ai-styles--two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.ai-style { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 13px; }
+.ai-style p { margin: 0; font-size: 14px; color: var(--muted); }
+.ai-style--best { border-color: rgba(181, 242, 61, 0.45); background: rgba(181, 242, 61, 0.05); }
+.ai-style--avoid { border-color: rgba(255, 122, 107, 0.35); }
+.ai-style__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ai-style__head { flex-wrap: nowrap; }
+.ai-style__head .ai-effect { margin-left: auto; }
+
+.ai-goals td, .ai-goals th { padding-inline: 6px; }
+.ai-goals th, .ai-duels th { letter-spacing: 0.06em; }
+.ai-goals .faint { font-weight: 500; font-size: 13px; }
+
+.ai-levers { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+.ai-levers li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 0.8fr); align-items: center; gap: 3px 14px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.ai-levers li:last-child { border-bottom: 0; }
+.ai-levers__name { font: 500 16px var(--font-head); letter-spacing: 0.03em; }
+.ai-levers__how { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); }
+
+/* ---------- Preguntas ---------- */
+
+.ai-form { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.ai-form textarea {
+  width: 100%; min-height: 84px; padding: 12px 14px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.22); color: var(--text);
+  font: 400 16px/1.45 var(--font-body);
+  resize: vertical; outline: none;
+}
+.ai-form textarea:focus { border-color: var(--lime); box-shadow: 0 0 0 4px var(--lime-soft); }
+.ai-form textarea::placeholder { color: var(--faint); }
+.ai-block .chip { text-align: left; }
+.ai-range { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+.ai-range strong { font: 600 15px var(--font-head); color: var(--text); }
+.ai-range input { width: 100%; height: 24px; margin: 0; accent-color: var(--lime); }
+.ai-understood { display: flex; flex-direction: column; gap: 8px; }
+.ai-text { margin: 0; font-size: 16px; line-height: 1.6; white-space: pre-line; }
+.ai-plain, .ai-steps { display: flex; flex-direction: column; gap: 8px; margin: 0; padding-left: 20px; font-size: 14.5px; color: var(--muted); }
+.ai-plain li::marker, .ai-steps li::marker { color: var(--lime); }
+.ai-tech td { min-width: 132px; }
+
+/* ---------- Meta justo y ficha ---------- */
+
+.ai-duels th, .ai-duels td { white-space: normal; text-align: center; }
+.ai-duels th, .ai-duels td { padding-inline: 5px; }
+.ai-duels tbody th { text-align: left; }
+.ai-duels__cell { font: 600 15px var(--font-head); }
+.ai-duels__cell--win { background: rgba(181, 242, 61, 0.12); color: var(--win); }
+.ai-duels__cell--loss { background: rgba(255, 122, 107, 0.12); color: var(--loss); }
+.ai-duels__cell--even { color: var(--muted); }
+
+.ai-calibration { position: relative; min-width: 0; }
+.ai-calibration svg { display: block; }
+.ai-calibration__ideal { stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.ai-calibration__dot { fill: var(--lime); stroke: var(--bg-raised); stroke-width: 2; }
+.ai-calibration__point { outline: none; }
+.ai-calibration__point:focus-visible .ai-calibration__dot { stroke: var(--text); }
+
+/* ---------- Análisis de una partida ---------- */
+
+.ai-story { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 22px; }
+.ai-story > * { min-width: 0; }
+.ai-turns { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ai-turns li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-left: 3px solid var(--line-strong); background: var(--glass); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 14px; }
+.ai-turns li.is-up { border-color: var(--win); }
+.ai-turns li.is-down { border-color: var(--loss); }
+.ai-fair { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.ai-check-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px 24px; }
+.ai-actions { align-items: center; }
+.ai-checks { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: 13px; }
+.ai-checks th { padding: 2px 4px; font: 500 12px var(--font-body); color: var(--faint); text-align: center; }
+.ai-checks tbody th { min-width: 130px; color: var(--text); font: 500 14px var(--font-head); text-align: left; }
+.ai-checks td { min-width: 34px; height: 26px; border-radius: 5px; background: rgba(205, 228, 214, 0.07); text-align: center; color: var(--muted); font: 600 12px var(--font-head); }
+.ai-checks td.is-1 { background: rgba(181, 242, 61, 0.22); color: var(--win); }
+.ai-checks td.is--1 { background: rgba(255, 122, 107, 0.2); color: var(--loss); }
+
+@media (max-width: 900px) {
+  .ai-story { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .ai-teams { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ai-teams__vs { justify-self: center; font-size: 14px; }
+  .ai-picker__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ai-how__head .more { margin-left: 0; }
+  .ai-power__text .row__name { white-space: normal; }
+  .ai-goals th, .ai-goals td { padding-inline: 2px; }
+  .ai-goals th, .ai-goals th.mx-num { font-size: 10px; letter-spacing: 0; }
+  .ai-goals .mx-num { font-size: 14px; }
+  .ai-goals .mx-num .faint { font-size: 11px; }
+  .ai-tier th, .ai-tier td { padding-inline: 4px; }
+  .ai-tier tr > :first-child { display: none; }
+  .ai-tier th { letter-spacing: 0.04em; white-space: normal; }
+  .ai-tier .row__name { font-size: 14px; }
+  .ai-effect { grid-template-columns: minmax(40px, 1fr) 42px; gap: 8px; min-width: 96px; }
+  .ai-leader-line, .ai-power { grid-template-columns: 32px minmax(0, 1fr) minmax(96px, 0.7fr); }
+  .ai-levers li { grid-template-columns: minmax(0, 1fr) minmax(104px, 0.7fr); }
+}

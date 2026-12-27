@@ -5,6 +5,7 @@
  */
 import { metaEn, metaEs } from './messagesMeta.js'
 import { legalEs, legalEn } from './messagesLegal.js'
+import { aiEn, aiEs } from './messagesAi.js'
 const es = {
   'common.language': 'Idioma',
   'common.noData': 'Sin datos aún',
@@ -443,20 +444,7 @@ const es = {
   'synergy.maps': 'Combinaciones por mapa',
   'synergy.mapsHint': 'Qué composición funciona mejor en cada mapa.',
 
-  'guides.eyebrow': 'Motor de guías',
-  'guides.title': 'Arma tu partida',
-  'guides.body': 'Elige líder, modo, tamaño de equipo y mapa. El motor te dará un plan: orden de poderes, aperturas y consejos según el meta.',
-  'guides.leader': 'Líder',
-  'guides.choose': 'Elige un líder',
-  'guides.leadersLoading': 'Cargando líderes…',
-  'guides.leadersError': 'No se pudo cargar la lista de líderes',
-  'guides.mode': 'Modo',
   'guides.map': 'Mapa',
-  'guides.anyMap': 'Cualquier mapa',
-  'guides.generate': 'Generar guía',
-  'guides.previewEyebrow': 'Resultado',
-  'guides.preview': 'Tu guía',
-  'guides.previewHint': 'El motor de recomendaciones se conectará cuando tengamos suficientes partidas analizadas.',
 
   'notFound.title': 'Esta página no existe',
   'notFound.back': 'Volver al inicio',
@@ -1104,20 +1092,7 @@ const en = {
   'synergy.maps': 'Combinations by map',
   'synergy.mapsHint': 'Which composition works best on each map.',
 
-  'guides.eyebrow': 'Guide engine',
-  'guides.title': 'Set up your match',
-  'guides.body': 'Pick leader, mode, team size and map. The engine will give you a plan: power order, openings and tips based on the meta.',
-  'guides.leader': 'Leader',
-  'guides.choose': 'Pick a leader',
-  'guides.leadersLoading': 'Loading leaders…',
-  'guides.leadersError': 'Could not load the leader list',
-  'guides.mode': 'Mode',
   'guides.map': 'Map',
-  'guides.anyMap': 'Any map',
-  'guides.generate': 'Generate guide',
-  'guides.previewEyebrow': 'Result',
-  'guides.preview': 'Your guide',
-  'guides.previewHint': 'The recommendation engine will connect once we have enough analyzed games.',
 
   'notFound.title': 'This page does not exist',
   'notFound.back': 'Back to home',
@@ -1327,4 +1302,4 @@ const en = {
   'integrity.flag.open': 'See the signal at {time} in the match',
 }
 
-export const messages = { es: { ...es, ...metaEs, ...legalEs }, en: { ...en, ...metaEn, ...legalEn } }
+export const messages = { es: { ...es, ...metaEs, ...legalEs, ...aiEs }, en: { ...en, ...metaEn, ...legalEn, ...aiEn } }

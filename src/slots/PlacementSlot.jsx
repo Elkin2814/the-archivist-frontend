@@ -2,16 +2,17 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
+import { PAYMENTS_ENABLED } from '../config/features.js'
 import { useConsent } from '../consent/consent.js'
-import { adClient, adSlotId, adsPreview, loadAdsScript } from './adsConfig.js'
-import './ads.css'
+import { adClient, adSlotId, loadAdsScript } from './placementConfig.js'
+import './placement.css'
 
 /**
  * Espacio publicitario (Google AdSense). Reglas:
  * - Cuentas con plan activo: no se muestra nada (ni se carga el script de anuncios).
- * - Sin VITE_ADSENSE_CLIENT o sin bloque configurado para este lugar: en producción no ocupa espacio; en desarrollo
- *   (o con VITE_ADS_PREVIEW=true) dibuja un recuadro de muestra para ver dónde irá.
- * - Siempre lleva la etiqueta "Publicidad" y un enlace para quitarla.
+ * - Sin anuncio real (sin VITE_ADSENSE_CLIENT, sin bloque para este lugar o sin consentimiento): solo se reserva el
+ *   espacio con un contenedor vacío, sin textos ni marco, para que luego el anuncio entre sin mover la página.
+ * - Con anuncio real lleva la etiqueta "Publicidad" y, solo con los pagos activados (VITE_PAYMENTS_ENABLED), un enlace para quitarla.
  */
 export default function AdSlot({ placement, format = 'auto' }) {
   const { t } = useI18n()
@@ -35,21 +36,20 @@ export default function AdSlot({ placement, format = 'auto' }) {
   }, [ready, premium, live, allowed, client])
 
   if (!ready || premium) return null
-  if (live && !allowed && !adsPreview()) return null
-  if (!live && !adsPreview()) return null
+
+  // Sin anuncio real: solo el espacio reservado, sin textos.
+  if (!live || !allowed) {
+    return <div className={`ad ad--empty ad--${placement}`} data-ad-placement={placement} aria-hidden="true" />
+  }
 
   return (
     <aside className={`ad ad--${placement}`} aria-label={t('ads.label')}>
       <div className="ad__head">
         <span>{t('ads.label')}</span>
-        <Link to="/account/premium">{t('ads.remove')}</Link>
+        {PAYMENTS_ENABLED && <Link to="/account/premium">{t('ads.remove')}</Link>}
       </div>
-      {live && allowed ? (
-        <ins ref={ref} className="adsbygoogle ad__unit" style={{ display: 'block' }} data-ad-client={client}
-          data-ad-slot={slot} data-ad-format={format} data-full-width-responsive="true" />
-      ) : (
-        <div className="ad__preview">{t('ads.preview', { placement })}</div>
-      )}
+      <ins ref={ref} className="adsbygoogle ad__unit" style={{ display: 'block' }} data-ad-client={client}
+        data-ad-slot={slot} data-ad-format={format} data-full-width-responsive="true" />
     </aside>
   )
 }

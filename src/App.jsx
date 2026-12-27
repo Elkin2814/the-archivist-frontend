@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import Layout from './components/Layout.jsx'
+import { ACCOUNTS_ENABLED, PAYMENTS_ENABLED } from './config/features.js'
 import HomePage from './pages/HomePage.jsx'
 import LeadersLayout from './pages/leaders/LeadersLayout.jsx'
 import LeadersIndex from './pages/leaders/LeadersIndex.jsx'
@@ -22,7 +23,12 @@ import LegalPage from './legal/LegalPage.jsx'
 const MatchDetailPage = lazy(() => import('./pages/matchDetail/MatchDetailPage.jsx'))
 const IntegrityPage = lazy(() => import('./pages/IntegrityPage.jsx'))
 const SynergyPage = lazy(() => import('./pages/SynergyPage.jsx'))
-const GuidesPage = lazy(() => import('./pages/GuidesPage.jsx'))
+const guides = (name) => lazy(() => import('./pages/guides/GuidesPages.jsx').then((m) => ({ default: m[name] })))
+const GuidesLayout = guides('GuidesLayout')
+const PlanPage = guides('PlanPage')
+const AskPage = guides('AskPage')
+const AiMetaPage = guides('AiMetaPage')
+const AiModelPage = guides('AiModelPage')
 const account = (name) => lazy(() => import('./pages/account/AccountPages.jsx').then((m) => ({ default: m[name] })))
 const AccountPage = account('AccountPage')
 const LoginPage = account('LoginPage')
@@ -77,15 +83,27 @@ export default function App() {
 
         <Route path="synergy" element={<SynergyPage />} />
         <Route path="integrity" element={<IntegrityPage />} />
-        <Route path="guides" element={<GuidesPage />} />
-        <Route path="account" element={<AccountPage />} />
-        <Route path="account/login" element={<LoginPage />} />
-        <Route path="account/register" element={<RegisterPage />} />
-        <Route path="account/verify" element={<VerifyPage />} />
-        <Route path="account/forgot" element={<ForgotPage />} />
-        <Route path="account/reset" element={<ResetPage />} />
-        <Route path="account/premium" element={<PremiumPage />} />
-        <Route path="account/checkout/sandbox" element={<SandboxCheckoutPage />} />
+        <Route path="guides" element={<GuidesLayout />}>
+          <Route index element={<Navigate to="plan" replace />} />
+          <Route path="plan" element={<PlanPage />} />
+          <Route path="ask" element={<AskPage />} />
+          <Route path="meta" element={<AiMetaPage />} />
+          <Route path="model" element={<AiModelPage />} />
+        </Route>
+        {ACCOUNTS_ENABLED ? (
+          <>
+          <Route path="account" element={<AccountPage />} />
+          <Route path="account/login" element={<LoginPage />} />
+          <Route path="account/register" element={<RegisterPage />} />
+          <Route path="account/verify" element={<VerifyPage />} />
+          <Route path="account/forgot" element={<ForgotPage />} />
+          <Route path="account/reset" element={<ResetPage />} />
+          <Route path="account/premium" element={PAYMENTS_ENABLED ? <PremiumPage /> : <Navigate to="/account" replace />} />
+          <Route path="account/checkout/sandbox" element={PAYMENTS_ENABLED ? <SandboxCheckoutPage /> : <Navigate to="/account" replace />} />
+          </>
+        ) : (
+          <Route path="account/*" element={<Navigate to="/" replace />} />
+        )}
         <Route path="legal/:doc" element={<LegalPage />} />
         <Route path="legal" element={<Navigate to="/legal/privacy" replace />} />
         <Route path="*" element={<NotFound />} />

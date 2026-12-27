@@ -3,12 +3,14 @@
  * Se mezclan sobre messages.js: una clave repetida aquí reemplaza a la de allá.
  * Plurales: `clave.one` y `clave.other` (ver tn en I18nContext).
  */
+import { PAYMENTS_ENABLED } from '../config/features.js'
+
 export const metaEs = {
   // Navegación y títulos
   'nav.match': 'Partida',
   'nav.account': 'Cuenta',
   'section.match.subtitle': 'Detalle de una partida archivada',
-  'section.account.subtitle': 'Tu perfil, tus búsquedas y tu plan sin anuncios',
+  'section.account.subtitle': PAYMENTS_ENABLED ? 'Tu perfil, tus búsquedas y tu plan sin anuncios' : 'Tu perfil y tus búsquedas',
   'section.guides.subtitle': 'Elige tu partida y recibe un plan basado en datos',
   'leaders.tab.builds': 'Poderes',
   'section.stats.subtitle': 'Líderes, mapas, poderes y modos en números',
@@ -103,7 +105,7 @@ export const metaEs = {
   'stats.powers.col.usage': 'Uso',
   'stats.powers.col.delta': 'vs. líder',
   'stats.powers.leaderLink': 'Ver líder',
-  'stats.powers.note': 'Las partidas largas lanzan más poderes, así que un poder con +5 se asocia a ganar, no necesariamente lo causa. Las imágenes salen de la Metadata oficial.',
+  'stats.powers.note': 'Las partidas largas lanzan más poderes, así que un poder con +5 se asocia a ganar, no necesariamente lo causa. El ícono indica qué hace cada poder.',
   'stats.modes.playlists': 'Colas',
   'stats.modes.durationBucket': 'Entre {from} y {to} minutos',
   'stats.modes.durationLabel': 'Duración de {n} partidas',
@@ -193,23 +195,6 @@ export const metaEs = {
   'strategy.note': 'Solo se recomienda lo que tiene un intervalo de confianza claramente por encima o por debajo del 50 %.',
 
   // Guías
-  'guides.body': 'Elige líder, modo, tamaño de equipo y mapa. Te armamos un plan con lo que dicen las partidas: rendimiento en ese contexto, aliados, rivales y poderes.',
-  'guides.generating': 'Generando…',
-  'guides.note': 'Las guías salen de las estadísticas de la base; con pocos datos en un contexto lo verás indicado.',
-  'guides.emptyTitle': 'Elige un líder',
-  'guides.previewHint': 'Completa el formulario y genera la guía.',
-  'guides.context': '{mode} · {size}',
-  'guides.mapGood': 'Rinde bien aquí: {wr} en {n} partidas.',
-  'guides.mapBad': 'Mapa difícil: {wr} en {n} partidas.',
-  'guides.mapFew': 'Pocas partidas en este mapa con estos filtros.',
-  'guides.allies': 'Aliados recomendados',
-  'guides.fewAllies': 'Aún no hay aliados con muestra suficiente.',
-  'guides.threats': 'Rivales a temer',
-  'guides.prey': 'Rivales favorables',
-  'guides.fewRivals': 'Nada claro todavía.',
-  'guides.powers': 'Poderes asociados a ganar',
-  'guides.fewPowers': 'Pocos datos de poderes en este contexto.',
-  'guides.fullStrategy': 'Ver la estrategia completa del líder',
 
   // Zoom de la línea de eventos
   'matchDetail.zoom.label': 'Zoom de la línea de tiempo',
@@ -329,7 +314,9 @@ export const metaEs = {
   'account.searches.clear': 'Borrar historial',
   'account.danger.eyebrow': 'Zona de peligro',
   'account.danger.title': 'Borrar cuenta',
-  'account.danger.body': 'Se borran tu correo, perfil, sesiones y búsquedas. Si tienes un plan activo, se pierde el tiempo restante. No se puede deshacer.',
+  'account.danger.body': PAYMENTS_ENABLED
+    ? 'Se borran tu correo, perfil, sesiones y búsquedas. Si tienes un plan activo, se pierde el tiempo restante. No se puede deshacer.'
+    : 'Se borran tu correo, perfil, sesiones y búsquedas. No se puede deshacer.',
   'account.danger.start': 'Quiero borrar mi cuenta',
   'account.danger.confirm': 'Escribe tu contraseña para confirmar',
   'account.danger.submit': 'Borrar definitivamente',
@@ -345,7 +332,6 @@ export const metaEs = {
   // Anuncios
   'ads.label': 'Publicidad',
   'ads.remove': 'Quitar anuncios',
-  'ads.preview': 'Espacio publicitario ({placement})',
 
   // Juego limpio: gráfica de curvas y texto de las señales
   'integrity.curveHint': 'La franja gris es lo que hace el 80 % de los jugadores con ese líder (del 10 % al 90 %). La línea verde es la mediana de las partidas de este jugador.',
@@ -380,7 +366,7 @@ export const metaEn = {
   'nav.match': 'Match',
   'nav.account': 'Account',
   'section.match.subtitle': 'Details of an archived match',
-  'section.account.subtitle': 'Your profile, your searches and your ad-free plan',
+  'section.account.subtitle': PAYMENTS_ENABLED ? 'Your profile, your searches and your ad-free plan' : 'Your profile and your searches',
   'section.guides.subtitle': 'Pick your match and get a data-driven plan',
   'leaders.tab.builds': 'Powers',
   'section.stats.subtitle': 'Leaders, maps, powers and modes by the numbers',
@@ -470,7 +456,7 @@ export const metaEn = {
   'stats.powers.col.usage': 'Usage',
   'stats.powers.col.delta': 'vs leader',
   'stats.powers.leaderLink': 'Leader page',
-  'stats.powers.note': 'Longer games cast more powers, so +5 means a power is associated with winning, not that it causes it. Images come from the official Metadata.',
+  'stats.powers.note': 'Longer games cast more powers, so +5 means a power is associated with winning, not that it causes it. The icon shows what each power does.',
   'stats.modes.playlists': 'Queues',
   'stats.modes.durationBucket': 'Between {from} and {to} minutes',
   'stats.modes.durationLabel': 'Duration of {n} games',
@@ -556,23 +542,6 @@ export const metaEn = {
   'strategy.empty': 'Not enough games yet for firm recommendations.',
   'strategy.note': 'Only items whose confidence interval is clearly above or below 50% are recommended.',
 
-  'guides.body': 'Pick a leader, mode, team size and map. We build a plan from the games: performance in that context, allies, rivals and powers.',
-  'guides.generating': 'Generating…',
-  'guides.note': 'Guides come from the database stats; with little data in a context you will see it flagged.',
-  'guides.emptyTitle': 'Pick a leader',
-  'guides.previewHint': 'Fill in the form and generate the guide.',
-  'guides.context': '{mode} · {size}',
-  'guides.mapGood': 'Strong here: {wr} over {n} games.',
-  'guides.mapBad': 'Tough map: {wr} over {n} games.',
-  'guides.mapFew': 'Few games on this map with these filters.',
-  'guides.allies': 'Recommended allies',
-  'guides.fewAllies': 'No allies with enough games yet.',
-  'guides.threats': 'Rivals to fear',
-  'guides.prey': 'Favorable rivals',
-  'guides.fewRivals': 'Nothing clear yet.',
-  'guides.powers': 'Powers associated with winning',
-  'guides.fewPowers': 'Little power data in this context.',
-  'guides.fullStrategy': 'See the leader\'s full strategy',
 
   'matchDetail.zoom.label': 'Timeline zoom',
   'matchDetail.zoom.in': 'Zoom in',
@@ -690,7 +659,9 @@ export const metaEn = {
   'account.searches.clear': 'Clear history',
   'account.danger.eyebrow': 'Danger zone',
   'account.danger.title': 'Delete account',
-  'account.danger.body': 'Your email, profile, sessions and searches are deleted. Any remaining ad-free time is lost. This cannot be undone.',
+  'account.danger.body': PAYMENTS_ENABLED
+    ? 'Your email, profile, sessions and searches are deleted. Any remaining ad-free time is lost. This cannot be undone.'
+    : 'Your email, profile, sessions and searches are deleted. This cannot be undone.',
   'account.danger.start': 'I want to delete my account',
   'account.danger.confirm': 'Type your password to confirm',
   'account.danger.submit': 'Delete permanently',
@@ -705,7 +676,6 @@ export const metaEn = {
 
   'ads.label': 'Advertisement',
   'ads.remove': 'Remove ads',
-  'ads.preview': 'Ad space ({placement})',
 
   // Fair play: curve chart and signal text
   'integrity.curveHint': 'The grey band is what 80% of players do with that leader (10% to 90%). The green line is the median of this player’s matches.',

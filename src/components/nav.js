@@ -27,7 +27,7 @@ export function sectionFor(pathname) {
  */
 export function hasTabs(pathname) {
   const [section, second] = pathname.split('/').filter(Boolean)
-  if (section === 'rankings' || section === 'stats') return true
+  if (section === 'rankings' || section === 'stats' || section === 'guides') return true
   if (section === 'leaders' || section === 'players') return Boolean(second)
   return false
 }

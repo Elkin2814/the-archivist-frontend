@@ -1,5 +1,7 @@
 /** Utilidades sin componentes para las pantallas del meta (filtros, formatos). */
 
+import { powerName } from './gameNames.js'
+
 /** Bandas de rango CSR para filtrar (designación al empezar la partida). */
 export const RANK_BANDS = {
   all: {},
@@ -42,16 +44,11 @@ export function timeAgo(iso, lang) {
 /** Formateador de números según idioma. */
 export const numberFormat = (lang) => new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'es-CO')
 
-/** Nombre legible de un poder si la Metadata aún no lo tiene: "UnscHoloDecoy1_MP" → "Holo Decoy". */
-export function powerLabel(power) {
-  if (power.name) return power.name
-  return power.powerKey
-    .replace(/_?mp$/i, '')
-    .replace(/\d+$/, '')
-    .replace(/^(Unsc|Cov)(?=[A-Z])/, '')
-    .replace(/_/g, ' ')
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .trim()
+/** Nombre de un poder tal como lo entregan las estadísticas ({ powerKey, name }) en el idioma de la web. */
+export function powerLabel(power, lang) {
+  const name = powerName(power.powerKey, lang, power.name)
+  // Las cartas de Blitz comparten nombre con el poder de Guerra: se marcan para que no parezcan filas repetidas.
+  return /^rm/i.test(power.powerKey) ? `${name} (Blitz)` : name
 }
 
 /** Fecha con año (vencimientos, cuentas). */

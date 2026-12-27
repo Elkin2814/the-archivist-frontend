@@ -6,7 +6,7 @@
 const BASE_URL = import.meta.env.VITE_API_URL ?? '/api'
 
 export class ApiError extends Error {
-  /** kind: 'notFound' | 'badRequest' | 'unauthorized' | 'forbidden' | 'conflict' | 'tooMany' | 'unavailable' | 'network' | 'unknown' */
+  /** kind: 'notFound' | 'badRequest' | 'unauthorized' | 'forbidden' | 'conflict' | 'tooMany' | 'unavailable' | 'busy' | 'network' | 'unknown' */
   constructor(kind, status, detail, body) {
     super(detail || kind)
     this.kind = kind
@@ -60,7 +60,8 @@ export async function request(path, { signal, method = 'GET', body } = {}) {
   } catch {
     parsed = undefined
   }
-  throw new ApiError(KINDS[response.status] ?? 'unknown', response.status, parsed?.detail, parsed)
+  const kind = parsed?.reason === 'busy' ? 'busy' : KINDS[response.status] ?? 'unknown'
+  throw new ApiError(kind, response.status, parsed?.detail, parsed)
 }
 
 // Las estadísticas del meta casi no cambian de un minuto a otro (son decenas de miles de partidas) y el backend las
@@ -158,6 +159,15 @@ export const api = {
   checkout: (plan, autoRenew) => request('/billing/checkout', { method: 'POST', body: { plan, autoRenew } }),
   cancelRenewal: () => request('/billing/cancel', { method: 'POST' }),
   sandboxComplete: (reference) => request('/billing/sandbox/complete', { method: 'POST', body: { reference } }),
+  // IA: guías aprendidas de las partidas. Responde null (204) si todavía no hay modelo o datos para lo pedido.
+  aiModel: (opts) => cachedRequest('/ai/model', opts),
+  aiLeaders: (mode, size, opts) => cachedRequest(`/ai/leaders${query({ mode, size })}`, opts),
+  aiMeta: (mode, size, opts) => cachedRequest(`/ai/meta${query({ mode, size })}`, opts),
+  aiPlan: ({ mode, size, me, allies, enemies, map, skill }, opts) =>
+    cachedRequest(`/ai/plan${query({ mode, size, me, allies: allies?.join(','), enemies: enemies?.join(','), map, skill })}`, opts),
+  aiSituation: (situation, opts) => cachedRequest(`/ai/situation${query(situation)}`, opts),
+  aiAsk: (body, opts) => request('/ai/ask', { ...opts, method: 'POST', body }),
+  aiStory: (matchId, opts) => cachedRequest(`/ai/matches/${encodeURIComponent(matchId)}/story`, opts),
   // Juego limpio: el informe de un gamertag no se cachea aquí (el backend ya lo hace y puede pedir eventos nuevos).
   integrityOverview: (opts) => cachedRequest('/integrity/overview', opts),
   integrityPlayer: (gamertag, leaderId, opts) =>

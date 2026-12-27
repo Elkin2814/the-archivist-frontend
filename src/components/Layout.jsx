@@ -2,13 +2,13 @@ import { Suspense, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { ChevronLeft, LogIn } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext.jsx'
-import AdSlot from '../ads/AdSlot.jsx'
+import { ACCOUNTS_ENABLED, PAYMENTS_ENABLED } from '../config/features.js'
+import { AdSlot, ConsentNotice } from './optionalParts.jsx'
 import '../pages/account/account.css'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { SECTIONS, hasTabs, sectionFor } from './nav.js'
 import { FrameTabsContext } from './frameContext.js'
 import { BRAND_LOGO, BRAND_NAME } from './brand.js'
-import CookieBanner from '../consent/CookieBanner.jsx'
 import { openConsentPanel } from '../consent/consent.js'
 
 const STORAGE_KEY = 'archivist.sidebar.collapsed'
@@ -70,7 +70,7 @@ function AccountEntry() {
   return (
     <NavLink to="/account" end className="acc-nav" title={name}>
       <span className={`acc-nav__avatar ${premium ? 'acc-nav__avatar--premium' : ''}`} aria-hidden="true">{name.slice(0, 2).toUpperCase()}</span>
-      <span className="acc-nav__text"><strong>{name}</strong><span>{premium ? t('account.nav.premium') : t('account.nav.free')}</span></span>
+      <span className="acc-nav__text"><strong>{name}</strong><span>{PAYMENTS_ENABLED ? (premium ? t('account.nav.premium') : t('account.nav.free')) : t('account.eyebrow')}</span></span>
     </NavLink>
   )
 }
@@ -136,7 +136,7 @@ function Sidebar({ collapsed, onToggle }) {
       </nav>
 
       <div className="sidebar__footer">
-        <AccountEntry />
+        {ACCOUNTS_ENABLED && <AccountEntry />}
         <LanguageToggle compact={collapsed} />
         <p className="legal">{t('legal.notice')}</p>
         <nav className="legal-links" aria-label={t('legal.nav')}>
@@ -190,7 +190,7 @@ export default function Layout() {
 
   return (
     <div className={`shell ${collapsed ? 'shell--collapsed' : ''}`}>
-      <CookieBanner />
+      <ConsentNotice />
       <Sidebar collapsed={collapsed} onToggle={toggle} />
 
       <div className="main">

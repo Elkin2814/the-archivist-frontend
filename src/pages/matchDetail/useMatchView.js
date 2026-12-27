@@ -1,14 +1,16 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useReferenceData } from '../../api/ReferenceDataContext.jsx'
 import { useI18n } from '../../i18n/I18nContext.jsx'
+import { localizeDetail } from '../../components/gameNames.js'
 import { buildView, withSignalEvents } from './matchModel.js'
 
 /**
- * Equipos, colores y nombres de jugador de una partida ya cargada (null si no hay eventos), y los mismos eventos
- * con las señales de Juego limpio metidas en la línea de tiempo.
+ * De una partida ya cargada: sus datos con los nombres del juego en el idioma de la web, equipos, colores y nombres de
+ * jugador (null si no hay eventos), y los mismos eventos con las señales de Juego limpio metidas en la línea de tiempo.
  */
-export function useMatchView(data) {
-  const { t } = useI18n()
+export function useMatchView(raw) {
+  const { t, lang } = useI18n()
+  const data = useMemo(() => localizeDetail(raw, lang), [raw, lang])
   const { leaderByApiId } = useReferenceData()
   const view = useMemo(
     () => (data?.eventsAvailable
@@ -22,7 +24,7 @@ export function useMatchView(data) {
     [data, leaderByApiId, t],
   )
   const timeline = useMemo(() => (data?.eventsAvailable ? withSignalEvents(data) : data), [data])
-  return { view, timeline }
+  return { data, view, timeline }
 }
 
 /**

@@ -5,6 +5,7 @@ import { api } from '../../api/client.js'
 import { useApi } from '../../api/useApi.js'
 import { useI18n } from '../../i18n/I18nContext.jsx'
 import { useAuth } from '../../auth/AuthContext.jsx'
+import { ACCOUNTS_ENABLED } from '../../config/features.js'
 import { Card, MoreLink, Skeleton } from '../../components/ui.jsx'
 import '../../components/meta.css'
 import { GAMERTAG_RE as GAMERTAG, pushRecent, readRecent } from './recent.js'
@@ -122,7 +123,7 @@ export default function PlayersSearch() {
               {t('home.myProfile', { gamertag: account.gamertag })}
             </Link>
           )}
-          {!account && <Link to="/account/register" className="more">{t('players.search.signupHint')}</Link>}
+          {ACCOUNTS_ENABLED && !account && <Link to="/account/register" className="more">{t('players.search.signupHint')}</Link>}
         </Card>
       </div>
     </>
