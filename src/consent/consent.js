@@ -45,6 +45,9 @@ export function useConsent() {
 }
 
 /** Reabre el aviso (enlace "Preferencias de cookies"). */
+/** El aviso y el enlace "Preferencias de cookies" solo existen cuando hay anuncios configurados (VITE_ADSENSE_CLIENT). */
+export const CONSENT_NEEDED = Boolean(import.meta.env.VITE_ADSENSE_CLIENT)
+
 export const openConsentPanel = () => window.dispatchEvent(new Event(OPEN_EVENT))
 export const onOpenConsentPanel = (callback) => {
   window.addEventListener(OPEN_EVENT, callback)

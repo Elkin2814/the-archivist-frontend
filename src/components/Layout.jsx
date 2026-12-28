@@ -9,7 +9,7 @@ import { useI18n } from '../i18n/I18nContext.jsx'
 import { SECTIONS, hasTabs, sectionFor } from './nav.js'
 import { FrameTabsContext } from './frameContext.js'
 import { BRAND_LOGO, BRAND_NAME } from './brand.js'
-import { openConsentPanel } from '../consent/consent.js'
+import { CONSENT_NEEDED, openConsentPanel } from '../consent/consent.js'
 
 const STORAGE_KEY = 'archivist.sidebar.collapsed'
 
@@ -143,7 +143,7 @@ function Sidebar({ collapsed, onToggle }) {
           <NavLink to="/legal/privacy">{t('legal.privacy')}</NavLink>
           <NavLink to="/legal/terms">{t('legal.terms')}</NavLink>
           <NavLink to="/legal/cookies">{t('legal.cookies')}</NavLink>
-          <button type="button" onClick={openConsentPanel}>{t('legal.preferences')}</button>
+          {CONSENT_NEEDED && <button type="button" onClick={openConsentPanel}>{t('legal.preferences')}</button>}
         </nav>
       </div>
     </aside>

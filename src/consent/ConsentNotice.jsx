@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useI18n } from '../i18n/I18nContext.jsx'
-import { onOpenConsentPanel, setAdsConsent, useConsent } from './consent.js'
+import { CONSENT_NEEDED, onOpenConsentPanel, setAdsConsent, useConsent } from './consent.js'
 import './consent.css'
 
 /** Aviso de cookies: aparece hasta que la persona decide, y se puede reabrir desde el pie del menú. */
@@ -11,7 +11,7 @@ export default function ConsentNotice() {
   const [reopened, setReopened] = useState(false)
   useEffect(() => onOpenConsentPanel(() => setReopened(true)), [])
 
-  if (consent && !reopened) return null
+  if (!CONSENT_NEEDED || (consent && !reopened)) return null
   const choose = (ads) => {
     setAdsConsent(ads)
     setReopened(false)
