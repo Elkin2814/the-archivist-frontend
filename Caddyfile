@@ -34,3 +34,14 @@
 		-Server
 	}
 }
+
+# Panel de Umami (análisis de visitas). Sin ANALYTICS_ADDRESS (pruebas locales), escucha en un puerto interno sin HTTPS.
+{$ANALYTICS_ADDRESS::8081} {
+	encode zstd gzip
+	reverse_proxy umami:3000
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		-Server
+	}
+}
