@@ -164,9 +164,9 @@ export default function Layout() {
 
   // Título y descripción de la pestaña según la sección (la web es una SPA con un solo index.html).
   const heading = unknown ? t('notFound.title') : t(`nav.${current.key}`)
-  const description = unknown ? t('section.home.subtitle') : t(`section.${current.key}.subtitle`)
+  const description = unknown ? t('section.home.subtitle') : pathname === '/' ? t('seo.description') : t(`section.${current.key}.subtitle`)
   useEffect(() => {
-    document.title = pathname === '/' ? `${BRAND_NAME} · Halo Wars 2` : `${heading} · ${BRAND_NAME}`
+    document.title = pathname === '/' ? `${BRAND_NAME} · Halo Wars 2 (HW2) Stats` : `${heading} · ${BRAND_NAME} HW2`
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
   }, [pathname, heading, description])
 

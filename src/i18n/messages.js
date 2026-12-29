@@ -32,6 +32,7 @@ const es = {
   'nav.guides': 'Guías',
 
   'section.home.subtitle': 'Panorama general de Halo Wars 2',
+  'seo.description': 'Estadísticas de Halo Wars 2 (HW2): líderes, jugadores, sinergia y guías.',
   'section.leaders.subtitle': 'Rendimiento, matchups y builds de cada líder',
   'section.players.subtitle': 'Busca un gamertag y revisa su perfil',
   'section.rankings.subtitle': 'Mejores jugadores, distribución de rangos y récords',
@@ -680,6 +681,7 @@ const en = {
   'nav.guides': 'Guides',
 
   'section.home.subtitle': 'Halo Wars 2 at a glance',
+  'seo.description': 'Halo Wars 2 (HW2) stats: leaders, players, team synergy and guides.',
   'section.leaders.subtitle': 'Performance, matchups and builds for every leader',
   'section.players.subtitle': 'Search a gamertag and review the profile',
   'section.rankings.subtitle': 'Top players, rank distribution and records',
