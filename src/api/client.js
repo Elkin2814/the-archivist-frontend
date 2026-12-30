@@ -71,10 +71,38 @@ const STATS_TTL_MS = 5 * 60 * 1000
 const STATS_CACHE_MAX = 300
 const statsCache = new Map()
 
+// Un cálculo que el backend aún no tiene guardado puede encontrar la cola llena: se espera y se vuelve a pedir antes
+// de avisar al visitante.
+const BUSY_RETRIES = 2
+const BUSY_WAIT_MS = 5000
+
+function pause(ms, signal) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(resolve, ms)
+    const abort = () => {
+      clearTimeout(timer)
+      reject(new DOMException('Aborted', 'AbortError'))
+    }
+    if (signal?.aborted) abort()
+    else signal?.addEventListener('abort', abort, { once: true })
+  })
+}
+
+async function requestWhenFree(path, opts) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await request(path, opts)
+    } catch (err) {
+      if (err.kind !== 'busy' || attempt >= BUSY_RETRIES) throw err
+      await pause(BUSY_WAIT_MS, opts?.signal)
+    }
+  }
+}
+
 async function cachedRequest(path, opts) {
   const hit = statsCache.get(path)
   if (hit && Date.now() - hit.at < STATS_TTL_MS) return hit.data
-  const data = await request(path, opts)
+  const data = await requestWhenFree(path, opts)
   if (statsCache.size >= STATS_CACHE_MAX) statsCache.clear()
   statsCache.set(path, { data, at: Date.now() })
   return data
