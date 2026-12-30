@@ -8,7 +8,12 @@ import { defineConfig, loadEnv } from 'vite'
  *   VITE_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX -> ads.txt
  * Sin la variable correspondiente, ese archivo no se genera (y se avisa), para no publicar valores falsos.
  */
-const PUBLIC_PATHS = ['/', '/leaders', '/players', '/rankings/top', '/rankings/distribution', '/rankings/records',
+// Cada líder y pestaña tiene su página (el juego ya no recibe líderes nuevos, así que la lista no cambia).
+const LEADER_KEYS = ['cutter', 'isabel', 'anders', 'forge', 'kinsano', 'johnson', 'jerome', 'serina',
+  'decimus', 'atriox', 'shipmaster', 'colony', 'arbiter', 'yapyap', 'voridus', 'pavium']
+const LEADER_PATHS = LEADER_KEYS.flatMap((key) => ['overview', 'matchups', 'builds', 'strategy'].map((tab) => `/leaders/${key}/${tab}`))
+
+const PUBLIC_PATHS = ['/', '/leaders', ...LEADER_PATHS, '/players', '/rankings/top', '/rankings/distribution', '/rankings/records',
   '/stats/leaders', '/stats/maps', '/stats/powers', '/stats/modes', '/synergy', '/integrity', '/guides/plan', '/guides/ask', '/guides/meta', '/guides/model',
   '/legal/privacy', '/legal/terms', '/legal/cookies']
 
@@ -23,7 +28,8 @@ function seoFiles(env) {
         this.emitFile({ type: 'asset', fileName: 'sitemap.xml',
           source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` })
         this.emitFile({ type: 'asset', fileName: 'robots.txt',
-          source: `User-agent: *\nAllow: /\nDisallow: /account/\nDisallow: /api/\n\nSitemap: ${site}/sitemap.xml\n` })
+          // Google necesita leer estas rutas de consulta para ver las páginas con datos; el resto de la API queda cerrado.
+          source: `User-agent: *\nAllow: /\nAllow: /api/leaders\nAllow: /api/metadata/\nAllow: /api/stats/\nDisallow: /account/\nDisallow: /api/\n\nSitemap: ${site}/sitemap.xml\n` })
       } else {
         this.warn('VITE_SITE_URL no está definido: no se generan robots.txt ni sitemap.xml.')
       }

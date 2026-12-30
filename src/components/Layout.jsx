@@ -2,6 +2,7 @@ import { Suspense, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { ChevronLeft, LogIn } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext.jsx'
+import { useReferenceData } from '../api/ReferenceDataContext.jsx'
 import { ACCOUNTS_ENABLED, PAYMENTS_ENABLED } from '../config/features.js'
 import { AdSlot, ConsentNotice } from './optionalParts.jsx'
 import '../pages/account/account.css'
@@ -164,11 +165,25 @@ export default function Layout() {
 
   // Título y descripción de la pestaña según la sección (la web es una SPA con un solo index.html).
   const heading = unknown ? t('notFound.title') : t(`nav.${current.key}`)
-  const description = unknown ? t('section.home.subtitle') : pathname === '/' ? t('seo.description') : t(`section.${current.key}.subtitle`)
+  // Cada líder y pestaña lleva título propio ("Captain Cutter: power build by rank"), para los buscadores.
+  const { leaderByKey } = useReferenceData()
+  const [, root, leaderKey, tab = 'overview'] = pathname.split('/')
+  const leader = root === 'leaders' && leaderKey ? leaderByKey(leaderKey.toUpperCase()) : null
+  const leaderTab = leader && ['overview', 'matchups', 'builds', 'strategy'].includes(tab) ? t(`seo.leader.${tab}`) : null
+
+  let title = `${heading} · ${BRAND_NAME} HW2`
+  let description = unknown ? t('section.home.subtitle') : t(`section.${current.key}.subtitle`)
+  if (pathname === '/') {
+    title = `${BRAND_NAME} · Halo Wars 2 (HW2) Stats`
+    description = t('seo.description')
+  } else if (leaderTab) {
+    title = `${leader.name}: ${leaderTab} · Halo Wars 2 (HW2)`
+    description = t('seo.leader.description', { name: leader.name, tab: leaderTab })
+  }
   useEffect(() => {
-    document.title = pathname === '/' ? `${BRAND_NAME} · Halo Wars 2 (HW2) Stats` : `${heading} · ${BRAND_NAME} HW2`
+    document.title = title
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
-  }, [pathname, heading, description])
+  }, [title, description])
 
   const toggle = () => {
     setCollapsed((value) => {
